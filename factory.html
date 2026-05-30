@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title data-i18n="factory.metaTitle">Dingsheng &middot; Factory Floor</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/tokens.css" />
+<link rel="stylesheet" href="shared/site.css" />
+<script src="shared/locales.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<style>
+  .fhead{padding:48px 24px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
+  .fhead .crumbs{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+  .fhead .crumbs .cur{color:var(--accent)}
+  .fhead h1{font-family:var(--f-display);font-weight:800;font-size:96px;line-height:.92;letter-spacing:-.03em;margin:0}
+  .fhead h1 .hl{color:var(--accent)}
+  .fhead p{font-family:var(--f-sans);font-size:16px;line-height:1.6;color:#b2b9c1;margin:18px 0 0;max-width:560px}
+  .fhead .stats{border:1px solid var(--rule);padding:18px}
+  .fhead .stats .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--rule);font-size:12px}
+  .fhead .stats .row:last-child{border-bottom:none}
+  .fhead .stats .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .fhead .stats .v{color:var(--fg);font-family:var(--f-mono)}
+  .fhead .stats .v.ok{color:var(--accent)}
+  .floors{padding:48px 24px;border-bottom:1px solid var(--rule)}
+  .fl-tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:32px}
+  .fl-tabs a{padding:14px 22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;display:flex;gap:8px;align-items:center}
+  .fl-tabs a.act{color:var(--fg);border-color:var(--accent)}
+  .fl-tabs a .ct{font-family:var(--f-display);font-size:18px;color:inherit;letter-spacing:-.01em}
+  .station{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin-bottom:32px;background:var(--panel);border:1px solid var(--rule)}
+  .station .pic{aspect-ratio:5/3;background:#000;overflow:hidden;position:relative}
+  .station .pic img{width:100%;height:100%;object-fit:cover}
+  .station .pic .id{position:absolute;top:14px;left:14px;background:#000c;color:var(--fg);padding:6px 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--f-mono)}
+  .station .pic .id .ok{color:var(--accent)}
+  .station .body{padding:32px 28px 28px}
+  .station .body .ki{font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+  .station .body h2{font-family:var(--f-display);font-weight:800;font-size:40px;letter-spacing:-.025em;margin:8px 0 12px;line-height:1}
+  .station .body p{font-family:var(--f-sans);font-size:14px;line-height:1.6;color:#b2b9c1;margin:0 0 18px}
+  .station .body .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;border-top:1px solid var(--rule);padding-top:18px}
+  .station .body .specs>div{font-size:12px;font-family:var(--f-mono)}
+  .station .body .specs .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+  .gal{padding:48px 24px;border-bottom:1px solid var(--rule)}
+  .gal h2{font-family:var(--f-display);font-weight:800;font-size:48px;letter-spacing:-.025em;margin:0 0 8px;line-height:1}
+  .gal .sub{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-family:var(--f-mono);margin-bottom:32px;display:block}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gal-tile{background:var(--panel);border:1px solid var(--rule);overflow:hidden}
+  .gal-tile .p{aspect-ratio:4/3;background:#000}
+  .gal-tile .p img{width:100%;height:100%;object-fit:cover}
+  .gal-tile .lbl{padding:12px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--f-mono);display:flex;justify-content:space-between}
+  .gal-tile .lbl .id{color:var(--accent)}
+  .map{padding:48px 24px;background:var(--bg-2);border-bottom:1px solid var(--rule)}
+  .map h2{font-family:var(--f-display);font-weight:800;font-size:48px;letter-spacing:-.025em;margin:0 0 32px;line-height:1}
+  .schema{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);min-height:340px}
+  .schema>div{background:#080a0d;padding:24px;font-family:var(--f-mono);font-size:11px;color:#b2b9c1;letter-spacing:.06em;text-transform:uppercase;position:relative}
+  .schema h4{margin:0 0 12px;color:var(--accent);font-size:11px;letter-spacing:.14em;font-weight:700;display:flex;justify-content:space-between}
+  .schema .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+  .schema .cells .c{aspect-ratio:1/1;background:var(--bg);border:1px solid var(--rule);display:grid;place-items:center;font-size:10px;color:var(--muted)}
+  .schema .cells .c.on{background:var(--accent);color:#000;border-color:var(--accent)}
+  .schema .cells .c.warn{background:var(--warn);color:#000;border-color:var(--warn)}
+  .schema p{font-family:var(--f-sans);font-size:13px;color:#b2b9c1;text-transform:none;line-height:1.5;margin:14px 0 0;letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="Factory" data-i18n-screen-label="factory.screenLabel">
+  <div class="term">
+    <span data-i18n="common.termLocation">Huizhou &middot; Guangdong &middot; CN &middot; 23&deg;06&prime;N 114&deg;41&prime;E</span>
+    <div class="right">
+      <span class="ok" data-i18n="common.termStatus">Factory online &middot; Shift 2 / 3</span>
+      <span data-i18n="common.termInquiry">OEM / ODM inquiries open</span>
+      <span class="lang"><span class="curr">EN</span><a href="factory.html?lang=zh" lang="zh-CN">中文</a></span>
+    </div>
+  </div>
+  <header class="nav">
+    <a class="brand" data-route="index" href="index.html"><div class="mk">D</div><div><div class="nm">DINGSHENG</div><div class="sb" data-i18n="common.headerBrandSub">Plastic &amp; Silicone Co., Ltd. &middot; Est. 2003</div></div></a>
+    <nav class="m">
+      <a data-route="index" href="index.html" data-i18n="common.nav.home">Home</a>
+      <a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a>
+      <a data-route="products" href="products.html" data-i18n="common.nav.products">Products</a>
+      <a data-route="factory" href="factory.html" class="act" data-i18n="common.nav.factory">Factory</a>
+      <a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a>
+      <a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a>
+      <a data-route="contact" href="contact.html" data-i18n="common.nav.contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="phone">+86 150 1809 1819</span>
+      <a data-route="contact" href="contact.html" class="b" data-i18n="common.quote">Request Quote</a>
+    </div>
+  </header>
+  <section class="fhead">
+    <div>
+      <div class="crumbs"><a data-route="index" href="index.html" style="color:inherit;text-decoration:none">/ <span data-i18n="factory.crumbsHome">HOME</span></a> <span>/</span> <span class="cur" data-i18n="factory.crumbsCurrent">FACTORY FLOOR</span></div>
+      <h1 data-i18n-html="factory.headTitle">The floor.<br><span class="hl">All twelve plates.</span></h1>
+      <p data-i18n="factory.headBody">A walk through the 6,500 m虏 plant in Yuandong Management Zone, Xinxu Town.</p>
+    </div>
+    <div class="stats" data-i18n-html="factory.stats"></div>
+  </section>
+  <section class="floors">
+    <div class="fl-tabs" data-i18n-html="factory.tabs"></div>
+    <div data-i18n-html="factory.stations"></div>
+  </section>
+  <section class="gal">
+    <h2 data-i18n="factory.galleryTitle">The walk.</h2><span class="sub" data-i18n="factory.gallerySub">// 12 frames 路 captured may 11, 2026</span>
+    <div class="gal-grid" data-i18n-html="factory.galleryTiles"></div>
+  </section>
+  <section class="map">
+    <h2 data-i18n="factory.mapTitle">Floor schema.</h2>
+    <div class="schema" data-i18n-html="factory.schema"></div>
+  </section>
+  <section class="cta-block">
+    <div>
+      <div class="ki" style="margin-bottom:18px" data-i18n="factory.ctaKick">AUDIT</div>
+      <h2 data-i18n-html="factory.ctaTitle">Buyer auditors<br><span class="hl">welcome any shift.</span></h2>
+      <p data-i18n="factory.ctaBody">Book a virtual walk-through over WhatsApp video, or schedule an on-site visit.</p>
+      <div style="display:flex;gap:12px">
+        <a data-route="contact" href="contact.html" class="btn-p" data-i18n="factory.ctaPrimary">Book Audit →</a>
+        <a data-route="quality" href="quality.html" class="btn-s" data-i18n="factory.ctaSecondary">Quality system</a>
+      </div>
+    </div>
+    <div class="cta-card">
+      <h3 data-i18n="factory.ctaCardTitle">Visit 路 Huizhou</h3>
+      <div data-i18n-html="factory.ctaCardRows"></div>
+      <a class="btn" data-route="contact" href="contact.html" data-i18n="factory.ctaCardButton">Schedule Visit →</a>
+    </div>
+  </section>
+  <footer>
+    <div class="ftop">
+      <div><a class="brand" data-route="index" href="index.html"><div class="mk">D</div><div><div class="nm">DINGSHENG</div><div class="sb" data-i18n="common.footerBrandSub">Plastic &amp; Silicone Co., Ltd.</div></div></a><p style="font-family:var(--f-sans);font-size:13px;color:#b2b9c1;line-height:1.55;margin:20px 0 0;max-width:380px" data-i18n="common.footer.description">A 6,500 m&#178; OEM/ODM manufacturer in Huizhou, Guangdong. Silicone and plastic kitchenware and collapsible products since 2003.</p></div>
+      <div><h4 data-i18n="common.footer.company">Company</h4><ul><li><a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a></li><li><a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a></li><li><a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a></li><li><a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a></li></ul></div>
+      <div><h4 data-i18n="common.footer.catalog">Catalog</h4><ul><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogSilicone">Silicone</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogPlastic">Plastic</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCollapsible">Collapsible</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCustom">Custom OEM</a></li></ul></div>
+      <div><h4 data-i18n="common.footer.contact">Contact</h4><ul><li><a data-route="contact" href="contact.html">+86 150 1809 1819</a></li><li><a data-route="contact" href="contact.html">admin@hzhesheng.com.cn</a></li><li data-i18n="common.footer.city">Huizhou &middot; Guangdong &middot; CN</li></ul></div>
+    </div>
+    <div class="fbot"><span data-i18n="common.footer.copyright">&copy; 2026 Dingsheng Plastic &amp; Silicone Co., Ltd.</span><span data-i18n="common.footer.shipping">Made in Huizhou &middot; Shipped worldwide</span></div>
+  </footer>
+</div>
+</body>
+</html>

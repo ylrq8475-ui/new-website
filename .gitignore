@@ -1,0 +1,8 @@
+.deploy-staging/
+.deploy-staging-*/
+EN
+uploads/
+产品 图片/
+shared/img/certs/cert-preview-sheet.png
+cloudflare-worker/node_modules/
+cloudflare-worker/.wrangler/

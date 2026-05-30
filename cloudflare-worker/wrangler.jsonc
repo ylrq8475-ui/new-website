@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dingsheng-inquiry",
+  "main": "src/index.js",
+  "compatibility_date": "2026-05-28",
+  // After your sender address is confirmed, you can further lock this down
+  // with destination_address / allowed_sender_addresses.
+  "send_email": [
+    {
+      "name": "INQUIRY_EMAIL"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "http://127.0.0.1:8001,http://localhost:8001,https://plastic-dingsheng.com,https://www.plastic-dingsheng.com",
+    "INQUIRY_TO_EMAIL": "admin@hzhesheng.com.cn",
+    "INQUIRY_FROM_EMAIL": "noreply@hzhesheng.com.cn",
+    "INQUIRY_SUBJECT_PREFIX": "[Website Inquiry]"
+  }
+}

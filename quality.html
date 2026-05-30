@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title data-i18n="quality.metaTitle">Dingsheng | Quality System</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/tokens.css" />
+<link rel="stylesheet" href="shared/site.css" />
+<script src="shared/locales.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<style>
+  .qhead{padding:48px 24px;border-bottom:1px solid var(--rule)}
+  .qhead .crumbs{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+  .qhead .crumbs .cur{color:var(--accent)}
+  .qhead h1{font-family:var(--f-display);font-weight:800;font-size:96px;line-height:.92;letter-spacing:-.03em;margin:0;max-width:1100px}
+  .qhead h1 .hl{color:var(--accent)}
+  .qhead p{font-family:var(--f-sans);font-size:17px;line-height:1.6;color:#b2b9c1;margin:24px 0 0;max-width:720px}
+  .pipe{padding:48px 24px;border-bottom:1px solid var(--rule);background:var(--bg-2)}
+  .pipe h2{font-family:var(--f-display);font-weight:800;font-size:48px;letter-spacing:-.025em;margin:0 0 8px;line-height:1}
+  .pipe .sub{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-family:var(--f-mono);margin-bottom:32px;display:block}
+  .pipe-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .step{background:var(--bg);padding:22px 18px;position:relative;min-height:240px}
+  .step .nm{font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--accent);letter-spacing:-.02em;line-height:1}
+  .step h3{font-family:var(--f-display);font-weight:700;font-size:17px;margin:12px 0 8px;letter-spacing:-.01em}
+  .step p{font-family:var(--f-sans);font-size:12px;line-height:1.5;color:#b2b9c1;margin:0 0 14px}
+  .step .meta{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);position:absolute;bottom:18px;left:18px}
+  .step .meta .v{color:var(--accent);display:block;font-family:var(--f-mono);margin-top:2px}
+  .controls{padding:48px 24px;border-bottom:1px solid var(--rule)}
+  .controls h2{font-family:var(--f-display);font-weight:800;font-size:48px;letter-spacing:-.025em;margin:0 0 32px;line-height:1}
+  .ctrl-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+  .ctrl{background:var(--panel);border:1px solid var(--rule);padding:32px}
+  .ctrl h3{font-family:var(--f-display);font-weight:700;font-size:24px;margin:0 0 14px;letter-spacing:-.01em}
+  .ctrl p{font-family:var(--f-sans);font-size:14px;line-height:1.6;color:#b2b9c1;margin:0 0 18px}
+  .ctrl .test-tbl{border-top:1px solid var(--rule)}
+  .ctrl .test-tbl .row{display:grid;grid-template-columns:1fr auto;padding:11px 0;border-bottom:1px solid var(--rule);font-size:12px}
+  .ctrl .test-tbl .row:last-child{border-bottom:none}
+  .ctrl .test-tbl .k{color:#c2c8d0;font-family:var(--f-mono);letter-spacing:.04em}
+  .ctrl .test-tbl .v{color:var(--accent);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em}
+  .nums{padding:48px 24px;background:#080a0d;border-bottom:1px solid var(--rule)}
+  .nums h2{font-family:var(--f-display);font-weight:800;font-size:48px;letter-spacing:-.025em;margin:0 0 32px;line-height:1}
+  .nums h2 .hl{color:var(--accent)}
+  .nums-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .nc{background:var(--bg);padding:28px 24px}
+  .nc .v{font-family:var(--f-display);font-weight:800;font-size:48px;letter-spacing:-.025em;line-height:1;color:var(--fg)}
+  .nc .v sup{font-size:18px;vertical-align:14px;color:var(--accent)}
+  .nc .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+  .nc .sub{font-family:var(--f-sans);font-size:12px;color:#b2b9c1;margin-top:8px;line-height:1.5}
+  .report{padding:48px 24px;border-bottom:1px solid var(--rule)}
+  .rep-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
+  .rep-l h2{font-family:var(--f-display);font-weight:800;font-size:56px;letter-spacing:-.025em;margin:0 0 18px;line-height:.95}
+  .rep-l h2 .hl{color:var(--accent)}
+  .rep-l p{font-family:var(--f-sans);font-size:15px;line-height:1.65;color:#b2b9c1;margin:0 0 14px}
+  .rep-doc{background:#fff;color:#0d1218;padding:32px;font-family:var(--f-mono);font-size:11px;line-height:1.55;border:1px solid var(--rule);box-shadow:0 24px 48px #00000088}
+  .rep-doc .top{display:flex;justify-content:space-between;border-bottom:1px solid #0d121830;padding-bottom:12px;margin-bottom:14px}
+  .rep-doc .top h4{margin:0;font-family:var(--f-display);font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .rep-doc .top .v{font-size:10px;color:#5a6470;letter-spacing:.1em}
+  .rep-doc table{width:100%;border-collapse:collapse}
+  .rep-doc th{text-align:left;padding:6px 8px;font-size:9px;letter-spacing:.1em;color:#5a6470;border-bottom:1px solid #0d121830;text-transform:uppercase}
+  .rep-doc td{padding:6px 8px;font-size:11px;border-bottom:1px dotted #0d121820;color:#0d1218}
+  .rep-doc td.ok{color:#1f7a4a;font-weight:700}
+  .rep-doc .sig{margin-top:18px;padding-top:14px;border-top:1px solid #0d121830;display:flex;justify-content:space-between;font-size:10px;color:#5a6470}
+  @media (max-width: 1200px){
+    .pipe-grid,.nums-grid{grid-template-columns:repeat(2,1fr)}
+    .ctrl-grid,.rep-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="Quality" data-i18n-screen-label="quality.screenLabel">
+  <div class="term">
+    <span data-i18n="common.termLocation">Huizhou | Guangdong | CN | 23°06'N 114°41'E</span>
+    <div class="right">
+      <span class="ok" data-i18n="common.termStatus">Factory online | Shift 2 / 3</span>
+      <span data-i18n="common.termInquiry">OEM / ODM inquiries open</span>
+      <span class="lang"></span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" data-route="index" href="index.html">
+      <div class="mk">D</div>
+      <div>
+        <div class="nm">DINGSHENG</div>
+        <div class="sb" data-i18n="common.headerBrandSub">Plastic & Silicone Co., Ltd. | Est. 2003</div>
+      </div>
+    </a>
+    <nav class="m">
+      <a data-route="index" href="index.html" data-i18n="common.nav.home">Home</a>
+      <a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a>
+      <a data-route="products" href="products.html" data-i18n="common.nav.products">Products</a>
+      <a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a>
+      <a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a>
+      <a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a>
+      <a data-route="contact" href="contact.html" data-i18n="common.nav.contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="phone">+86 150 1809 1819</span>
+      <a data-route="contact" href="contact.html" class="b" data-i18n="common.quote">Request Quote</a>
+    </div>
+  </header>
+
+  <section class="qhead">
+    <div class="crumbs" data-i18n-html="quality.headCrumbs"></div>
+    <h1 data-i18n-html="quality.headTitle"></h1>
+    <p data-i18n="quality.headBody"></p>
+  </section>
+
+  <section class="pipe">
+    <h2 data-i18n="quality.pipeTitle"></h2>
+    <span class="sub" data-i18n="quality.pipeSub"></span>
+    <div class="pipe-grid" data-i18n-html="quality.pipeSteps"></div>
+  </section>
+
+  <section class="controls">
+    <h2 data-i18n="quality.controlsTitle"></h2>
+    <div class="ctrl-grid">
+      <div class="ctrl">
+        <h3 data-i18n="quality.ctrlATitle"></h3>
+        <p data-i18n="quality.ctrlABody"></p>
+        <div class="test-tbl" data-i18n-html="quality.ctrlARows"></div>
+      </div>
+      <div class="ctrl">
+        <h3 data-i18n="quality.ctrlBTitle"></h3>
+        <p data-i18n="quality.ctrlBBody"></p>
+        <div class="test-tbl" data-i18n-html="quality.ctrlBRows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nums">
+    <h2 data-i18n-html="quality.numsTitle"></h2>
+    <div class="nums-grid" data-i18n-html="quality.numsCards"></div>
+  </section>
+
+  <section class="report">
+    <div class="rep-grid">
+      <div class="rep-l">
+        <div class="ki" style="margin-bottom:16px" data-i18n="quality.reportKick"></div>
+        <h2 data-i18n-html="quality.reportTitle"></h2>
+        <p data-i18n="quality.reportBodyA"></p>
+        <p data-i18n="quality.reportBodyB"></p>
+        <p style="color:var(--muted);font-size:12px;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin-top:18px" data-i18n="quality.reportNote"></p>
+      </div>
+      <div class="rep-doc">
+        <div class="top" data-i18n-html="quality.reportDocTop"></div>
+        <table>
+          <thead data-i18n-html="quality.reportTableHead"></thead>
+          <tbody data-i18n-html="quality.reportTableRows"></tbody>
+        </table>
+        <div class="sig" data-i18n-html="quality.reportSig"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-block">
+    <div>
+      <div class="ki" style="margin-bottom:18px" data-i18n="quality.ctaKick"></div>
+      <h2 data-i18n-html="quality.ctaTitle"></h2>
+      <p data-i18n="quality.ctaBody"></p>
+      <div style="display:flex;gap:12px">
+        <a data-route="contact" href="contact.html" class="btn-p" data-i18n="quality.ctaPrimary">Book Audit</a>
+        <a data-route="certificates" href="certificates.html" class="btn-s" data-i18n="quality.ctaSecondary">Certificates</a>
+      </div>
+    </div>
+    <div class="cta-card">
+      <h3 data-i18n="quality.ctaCardTitle">Sales Desk | Huizhou</h3>
+      <div data-i18n-html="quality.ctaCardRows"></div>
+      <a class="btn" data-route="contact" href="contact.html" data-i18n="quality.ctaCardButton">Request Quote</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ftop">
+      <div>
+        <a class="brand" data-route="index" href="index.html">
+          <div class="mk">D</div>
+          <div>
+            <div class="nm">DINGSHENG</div>
+            <div class="sb" data-i18n="common.footerBrandSub">Plastic & Silicone Co., Ltd.</div>
+          </div>
+        </a>
+        <p style="font-family:var(--f-sans);font-size:13px;color:#b2b9c1;line-height:1.55;margin:20px 0 0;max-width:380px" data-i18n="common.footer.description"></p>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.company">Company</h4>
+        <ul>
+          <li><a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a></li>
+          <li><a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a></li>
+          <li><a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a></li>
+          <li><a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.catalog">Catalog</h4>
+        <ul>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogSilicone">Silicone</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogPlastic">Plastic</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCollapsible">Collapsible</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCustom">Custom OEM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.contact">Contact</h4>
+        <ul>
+          <li><a data-route="contact" href="contact.html">+86 150 1809 1819</a></li>
+          <li><a data-route="contact" href="contact.html">admin@hzhesheng.com.cn</a></li>
+          <li data-i18n="common.footer.city">Huizhou | Guangdong | CN</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span data-i18n="common.footer.copyright"></span>
+      <span data-i18n="common.footer.shipping"></span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

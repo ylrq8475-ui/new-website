@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title data-i18n="products.metaTitle">Dingsheng &middot; Catalog</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/tokens.css" />
+<link rel="stylesheet" href="shared/site.css" />
+<script src="shared/locales.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<style>
+  .cat-shell{display:grid;grid-template-columns:240px 1fr;border-bottom:1px solid var(--rule);min-height:1200px}
+  .side{border-right:1px solid var(--rule);padding:32px 22px;background:#0a0c0f}
+  .side h4{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px;font-weight:500}
+  .side h4:first-child{margin-top:0}
+  .side .row{display:flex;justify-content:space-between;padding:7px 8px;font-size:12px;color:#c2c8d0;cursor:pointer;border-radius:3px;user-select:none}
+  .side .row .ct{color:var(--muted);font-size:10px}
+  .side .row.act{background:var(--panel);color:var(--fg)}
+  .side .row.act .ct{color:var(--accent)}
+  .side .row:hover{background:var(--panel)}
+  .side .check{display:flex;gap:10px;font-size:12px;align-items:center;padding:6px 8px;color:#c2c8d0;cursor:pointer;user-select:none}
+  .side .check .box{width:12px;height:12px;border:1px solid var(--rule);background:var(--bg-2);display:grid;place-items:center;font-size:9px;color:var(--accent);flex-shrink:0}
+  .side .check .box.on{background:var(--accent);color:#000;border-color:var(--accent)}
+
+  .main{padding:32px 24px}
+  .mhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:32px}
+  .mhead .crumbs{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .mhead .crumbs .cur{color:var(--accent)}
+  .mhead h1{font-family:var(--f-display);font-weight:800;font-size:72px;letter-spacing:-.03em;margin:0;line-height:.95}
+  .mhead h1 .hl{color:var(--accent)}
+  .mhead .meta{text-align:right;font-size:11px;color:var(--muted);letter-spacing:.1em;line-height:1.8;text-transform:uppercase}
+  .mhead .meta .v{color:var(--fg);font-family:var(--f-display);font-weight:800;font-size:36px;letter-spacing:-.02em;display:block;line-height:1}
+
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--panel);border:1px solid var(--rule);margin-bottom:20px;font-size:12px;min-height:48px}
+  .bar .l{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .bar .active-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .bar .chips{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .bar .chip{padding:5px 10px;background:var(--bg);border:1px solid var(--rule);color:var(--fg);font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;gap:6px;align-items:center}
+  .bar .chip .x{color:var(--muted);cursor:pointer;line-height:1}
+  .bar .chip .x:hover{color:var(--accent)}
+  .bar .no-filters{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .bar .r{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0}
+  .bar .sort{padding:6px 12px;background:var(--bg);border:1px solid var(--rule);color:var(--fg);font-size:11px}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+  .pc{background:var(--panel);border:1px solid var(--rule);overflow:hidden;text-decoration:none;color:inherit;display:block;cursor:default}
+  .pc:hover{border-color:var(--rule)}
+  .pc .pic{aspect-ratio:1.1/1;background:#000;position:relative;overflow:hidden}
+  .pc .pic img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(.85)}
+  .pc .pic .lab{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:.14em;background:#000c;color:var(--fg);padding:3px 8px;text-transform:uppercase}
+  .pc .pic .lab.s{background:var(--accent);color:#000}
+  .pc .body{padding:18px}
+  .pc .ref{font-size:10px;color:var(--muted);letter-spacing:.1em}
+  .pc .nm{font-family:var(--f-display);font-weight:700;font-size:16px;margin:8px 0 6px;letter-spacing:-.01em}
+  .pc .desc{font-family:var(--f-sans);font-size:12px;color:#b2b9c1;line-height:1.45;min-height:34px}
+  .pc .meta{display:none}
+
+  .empty{display:none;grid-column:1/-1;padding:64px 32px;text-align:center;color:var(--muted);font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule)}
+  .empty .big{font-family:var(--f-display);font-size:32px;color:var(--fg-dim);display:block;margin-bottom:12px;letter-spacing:-.01em}
+
+  .pager{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--panel);border:1px solid var(--rule);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .pager .pages{display:flex;gap:6px}
+  .pager .pages a{padding:8px 12px;background:var(--bg);border:1px solid var(--rule);color:var(--fg);text-decoration:none}
+  .pager .pages a.act{background:var(--accent);color:#000;border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="Products" data-i18n-screen-label="products.screenLabel">
+
+  <div class="term">
+    <span data-i18n="common.termLocation">Huizhou &middot; Guangdong &middot; CN &middot; 23&deg;06&prime;N 114&deg;41&prime;E</span>
+    <div class="right">
+      <span class="ok" data-i18n="common.termStatus">Factory online &middot; Shift 2 / 3</span>
+      <span data-i18n="common.termInquiry">OEM / ODM inquiries open</span>
+      <span class="lang"><span class="curr">EN</span><a href="products.html?lang=zh" lang="zh-CN">中文</a></span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" data-route="index" href="index.html">
+      <div class="mk">D</div>
+      <div>
+        <div class="nm">DINGSHENG</div>
+        <div class="sb" data-i18n="common.headerBrandSub">Plastic &amp; Silicone Co., Ltd. &middot; Est. 2003</div>
+      </div>
+    </a>
+    <nav class="m">
+      <a data-route="index" href="index.html" data-i18n="common.nav.home">Home</a>
+      <a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a>
+      <a data-route="products" href="products.html" class="act" data-i18n="common.nav.products">Products</a>
+      <a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a>
+      <a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a>
+      <a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a>
+      <a data-route="contact" href="contact.html" data-i18n="common.nav.contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="phone">+86 150 1809 1819</span>
+      <a data-route="contact" href="contact.html" class="b" data-i18n="common.quote">Request Quote</a>
+    </div>
+  </header>
+
+  <section class="cat-shell">
+    <aside class="side">
+      <h4 data-i18n="products.sideMaterial">Material</h4>
+      <div class="row" data-filter-type="material" data-filter-value="silicone" data-i18n-html="products.sideMaterialSilicone">Silicone <span class="ct">21</span></div>
+      <div class="row" data-filter-type="material" data-filter-value="plastic" data-i18n-html="products.sideMaterialPlastic">Plastic <span class="ct">1</span></div>
+      <div class="row" data-filter-type="material" data-filter-value="silicone-plastic" data-i18n-html="products.sideMaterialMix">Silicone + Plastic <span class="ct">2</span></div>
+
+      <h4 data-i18n="products.sideCategory">Category</h4>
+      <div class="row" data-filter-type="category" data-filter-value="collapsible" data-i18n-html="products.sideCategoryCollapsible">Collapsible <span class="ct">2</span></div>
+      <div class="row" data-filter-type="category" data-filter-value="kitchen" data-i18n-html="products.sideCategoryKitchen">Kitchenware <span class="ct">7</span></div>
+      <div class="row" data-filter-type="category" data-filter-value="tools" data-i18n-html="products.sideCategoryTools">Tools &amp; Utensils <span class="ct">8</span></div>
+      <div class="row" data-filter-type="category" data-filter-value="bakeware" data-i18n-html="products.sideCategoryBakeware">Ice &amp; Bakeware <span class="ct">4</span></div>
+      <div class="row" data-filter-type="category" data-filter-value="outdoor" data-i18n-html="products.sideCategoryOutdoor">Outdoor / Camping <span class="ct">2</span></div>
+      <div class="row" data-filter-type="category" data-filter-value="cutlery" data-i18n-html="products.sideCategoryCutlery">Cutlery <span class="ct">1</span></div>
+
+      <h4 data-i18n="products.sideService">Service</h4>
+      <div class="check" data-filter-type="service" data-filter-value="oem"><span class="box"> </span>OEM</div>
+      <div class="check" data-filter-type="service" data-filter-value="odm"><span class="box"> </span>ODM</div>
+
+      <h4 data-i18n="products.sideCert">Certification</h4>
+      <div class="check" data-filter-type="cert" data-filter-value="fda"><span class="box"> </span>FDA</div>
+      <div class="check" data-filter-type="cert" data-filter-value="lfgb"><span class="box"> </span>LFGB</div>
+      <div class="check" data-filter-type="cert" data-filter-value="bpa"><span class="box"> </span><span data-i18n="products.sideBpa">BPA-free</span></div>
+      <div class="check" data-filter-type="cert" data-filter-value="iso"><span class="box"> </span>ISO 9001</div>
+    </aside>
+
+    <div class="main">
+      <div class="mhead">
+        <div>
+          <div class="crumbs"><a data-route="index" href="index.html" style="color:inherit;text-decoration:none">/ <span data-i18n="products.crumbsHome">HOME</span></a> <span>/</span> <span class="cur" data-i18n="products.crumbsCurrent">CATALOG</span></div>
+          <h1 data-i18n-html="products.title">Catalog<span class="hl">.</span></h1>
+        </div>
+        <div class="meta" data-i18n-html="products.meta"><span class="v js-total">24</span>REFERENCES &middot; 24 LINES<br>ds.cat.v26 &middot; UPDATED MAY 13</div>
+      </div>
+
+      <div class="bar">
+        <div class="l">
+          <span class="active-label" style="display:none" data-i18n="products.activeLabel">ACTIVE FILTERS &middot;</span>
+          <span class="chips"></span>
+          <span class="no-filters" data-i18n="products.noFilters">All products shown</span>
+        </div>
+        <div class="r"><span data-i18n="products.sortBy">SORT BY</span> <select class="sort"><option value="newest" data-i18n="products.sortNewest">Newest</option><option value="ref" data-i18n="products.sortRef">Reference</option></select></div>
+      </div>
+
+      <div class="grid">
+        <a class="pc" href="products.html" data-material="silicone" data-category="collapsible" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/silicone-baby-cup.jpg" alt="Collapsible Cup 250ml"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-001 &middot; Silicone</div><div class="nm">Collapsible Cup &middot; 250 ml</div><div class="desc">Stainless steel top ring overmold. Collapses flat. Food-grade platinum silicone.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="collapsible" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/collapsible-bowl-set.jpg" alt="Collapsible Bowl Set"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-002 &middot; Silicone</div><div class="nm">Collapsible Bowl Set</div><div class="desc">Nested multi-size bowl set with hanging tabs. Folds down flat for compact kitchen and travel storage.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="kitchen" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/reusable-storage-bag.jpg" alt="Reusable Silicone Storage Bag"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-003 &middot; Silicone</div><div class="nm">Reusable Silicone Storage Bag</div><div class="desc">Graduated reusable bag with slider-ready seal track. Suitable for freezer prep, marinating and compact pantry storage.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="kitchen" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/knit-bottle-stopper.jpg" alt="Knit Bottle Stopper"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-004 &middot; Silicone</div><div class="nm">Knit Bottle Stopper</div><div class="desc">Decorative silicone stopper with a snug tapered seal. Helps preserve opened wine, juice and dressing bottles.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="kitchen" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/microwave-steamer-basket.jpg" alt="Microwave Steamer Basket"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-005 &middot; Silicone</div><div class="nm">Microwave Steamer Basket</div><div class="desc">Perforated food-grade silicone basket with lift handles. Designed for vegetable steaming and fast reheating.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="kitchen" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/stretch-lid-set.jpg" alt="Stretch Lid Set"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-006 &middot; Silicone</div><div class="nm">Stretch Lid Set</div><div class="desc">Reusable elastic silicone lids for bowls, cans and cut fruit. Flexible seal helps reduce single-use wrap.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="tools" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/dog-phone-holder.jpg" alt="Dog Phone Holder"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-021 &middot; Silicone</div><div class="nm">Dog Phone Holder</div><div class="desc">Soft-touch desktop stand with a stable silicone base. Works for phone display, livestream and gift programs.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="kitchen" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/trivet-round.jpg" alt="Trivet Round"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-007 &middot; Silicone</div><div class="nm">Trivet &middot; Round</div><div class="desc">Heat-resistant to 230&deg;C. Dishwasher-safe. Custom color and diameter.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="outdoor" data-service="oem odm" data-cert="bpa">
+          <div class="pic"><img src="shared/img/products/catalog/marbled-silicone-ashtray.png" alt="Silicone Ashtray"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-008 &middot; Silicone</div><div class="nm">Silicone Ashtray</div><div class="desc">Soft silicone ashtray with cigarette rests and a deep marbled bowl. Easy to clean and suited for lounge, patio and gift programs.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="kitchen" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/sink-splash-guard-mat.jpg" alt="Sink Splash Guard Mat"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-009 &middot; Silicone</div><div class="nm">Sink Splash Guard Mat</div><div class="desc">Flexible faucet-base guard channels runoff back to the sink. Helps keep countertops drier during prep and wash-up.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="kitchen" data-service="oem odm" data-cert="fda lfgb bpa">
+          <div class="pic"><img src="shared/img/products/catalog/silicone-pour-spout.jpg" alt="Slip-On Pour Spout"><span class="lab">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SP-012 &middot; Silicone</div><div class="nm">Slip-On Pour Spout</div><div class="desc">Clip-on silicone spout for saucepans and soup pots. Guides liquid cleanly while straining noodles or vegetables.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="tools" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/silicone-tongs.jpg" alt="Silicone Tongs"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-010 &middot; Silicone</div><div class="nm">Silicone Tongs &middot; 30 cm</div><div class="desc">Food-grade silicone tips. Stainless steel inner frame. Dishwasher-safe.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="tools" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/basting-brush-set.jpg" alt="Basting Brush"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-011 &middot; Silicone</div><div class="nm">Basting Brush</div><div class="desc">Silicone bristle head. FDA / LFGB. Nylon or wood handle options available.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone-plastic" data-category="tools" data-service="oem" data-cert="fda lfgb">
+          <div class="pic"><img src="shared/img/products/catalog/wooden-spatula-205.jpg" alt="Wooden Handle Spatula 20.5cm"><span class="lab">OEM</span></div>
+          <div class="body"><div class="ref">DS-SP-013 &middot; Silicone + Wood</div><div class="nm">Spatula &middot; 20.5 cm</div><div class="desc">Silicone head, wooden handle. 20.5 cm total length. Food-grade FDA / LFGB.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone-plastic" data-category="tools" data-service="oem" data-cert="fda lfgb">
+          <div class="pic"><img src="shared/img/products/catalog/spatula-32cm.jpg" alt="Wooden Handle Spatula 32cm"><span class="lab">OEM</span></div>
+          <div class="body"><div class="ref">DS-SP-014 &middot; Silicone + Wood</div><div class="nm">Spatula &middot; 32 cm</div><div class="desc">Silicone head, wooden handle. 32 cm long version. Pantone color match.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="tools" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/utensil-set-6pc.jpg" alt="Utensil Set"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-015 &middot; Silicone</div><div class="nm">Utensil Set &middot; 6-piece</div><div class="desc">Spatulas, ladle, spoon, tongs and brush. Nylon core, platinum silicone overmold.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="tools" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/tpu-spoon.jpg" alt="TPU Spoon"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-016 &middot; TPU / Silicone</div><div class="nm">TPU Spoon</div><div class="desc">Flexible food-safe TPU. Scratch-free on non-stick surfaces. Custom size and color.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="bakeware" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/ice-cube-tray.jpg" alt="Ice Cube Tray"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-017 &middot; Silicone</div><div class="nm">Ice Cube Tray</div><div class="desc">Flexible silicone. Custom cavity shapes. Standard or oversized cubes.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="bakeware" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/ice-ball-mold.jpg" alt="Ice Ball Mold"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-018 &middot; Silicone</div><div class="nm">Ice Ball Mold</div><div class="desc">Round &Oslash;4.5 cm spheres. 2-part mold. Food-grade, BPA-free.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="bakeware" data-service="oem odm" data-cert="fda lfgb bpa iso">
+          <div class="pic"><img src="shared/img/products/catalog/ice-shot-glass-mold.jpg" alt="Ice Shot Glass Mold"><span class="lab s">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SI-019 &middot; Silicone</div><div class="nm">Ice Shot Glass Mold</div><div class="desc">Novelty silicone mold. Makes 2 ice shot glasses per set. Custom branding available.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="bakeware" data-service="oem odm" data-cert="fda lfgb bpa">
+          <div class="pic"><img src="shared/img/products/catalog/reusable-baking-cups.png" alt="Reusable Baking Cup Set"><span class="lab">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SP-020 &middot; Silicone</div><div class="nm">Reusable Baking Cup Set</div><div class="desc">Square and round silicone baking cups for cupcakes, muffins and snack prep. Washable, reusable and oven-safe.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="outdoor" data-service="oem odm" data-cert="fda lfgb bpa">
+          <div class="pic"><img src="shared/img/products/catalog/silicone-utility-strap.jpg" alt="Silicone Utility Strap"><span class="lab">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-SP-022 &middot; Silicone</div><div class="nm">Silicone Utility Strap</div><div class="desc">Stretch-fit mounting strap for lights, tools and compact accessories on bike bars, bags and outdoor gear.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="plastic" data-category="cutlery" data-service="oem odm" data-cert="fda">
+          <div class="pic"><img src="shared/img/products/catalog/plastic-cutlery-set.jpg" alt="Plastic Cutlery Set"><span class="lab">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-PL-001 &middot; Plastic</div><div class="nm">Plastic Cutlery Set</div><div class="desc">Fork / spoon / knife. Food-grade PP. Dark grey or custom Pantone color.</div></div>
+        </a>
+        <a class="pc" href="products.html" data-material="silicone" data-category="tools" data-service="oem odm" data-cert="fda lfgb bpa">
+          <div class="pic"><img src="shared/img/products/catalog/animal-baby-teether.jpg" alt="Animal Baby Teether"><span class="lab">OEM/ODM</span></div>
+          <div class="body"><div class="ref">DS-PL-002 &middot; Silicone</div><div class="nm">Animal Baby Teether</div><div class="desc">One-piece soothing teether with open center grip and textured ears. Soft food-grade silicone for baby products.</div></div>
+        </a>
+
+        <div class="empty">
+          <span class="big" data-i18n="products.emptyTitle">No results</span>
+          <span data-i18n="products.emptyBody">Try removing one or more filters</span>
+        </div>
+      </div>
+
+      <div class="pager">
+        <span class="showing">SHOWING 1-12 OF 24</span>
+        <div class="pages" id="js-pages"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-block">
+    <div>
+      <div class="ki" style="margin-bottom:18px" data-i18n="products.ctaKick">NOT FINDING IT?</div>
+      <h2 data-i18n-html="products.ctaTitle">Send a drawing.<br><span class="hl">Skip the catalog.</span></h2>
+      <p data-i18n="products.ctaBody">Catalog shows our reference products, but most parts we ship are custom OEM/ODM. Send a drawing or sample and we will quote material, tonnage and tooling in under 48 hours.</p>
+      <div style="display:flex;gap:12px">
+        <a data-route="contact" href="contact.html" class="btn-p" data-i18n="products.ctaPrimary">Request Quote &rarr;</a>
+        <a data-route="quality" href="quality.html" class="btn-s" data-i18n="products.ctaSecondary">How we work</a>
+      </div>
+    </div>
+    <div class="cta-card">
+      <h3 data-i18n="products.salesTitle">Sales Desk &middot; Huizhou</h3>
+      <div class="row"><span class="k" data-i18n="products.salesPhoneKey">Phone &middot; WhatsApp</span><span class="v">+86 150 1809 1819</span></div>
+      <div class="row"><span class="k" data-i18n="products.salesEmailKey">Email</span><span class="v">admin@hzhesheng.com.cn</span></div>
+      <div class="row"><span class="k" data-i18n="products.salesTelKey">Tel</span><span class="v">+86 752 381 2369</span></div>
+      <div class="row"><span class="k" data-i18n="products.salesHoursKey">Hours</span><span class="v" data-i18n="products.salesHoursValue">Mon-Sat &middot; 09-18 CST</span></div>
+      <a class="btn" data-route="contact" href="contact.html" data-i18n="products.salesButton">Request Quote &rarr;</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ftop">
+      <div>
+        <a class="brand" data-route="index" href="index.html"><div class="mk">D</div><div><div class="nm">DINGSHENG</div><div class="sb" data-i18n="common.footerBrandSub">Plastic &amp; Silicone Co., Ltd.</div></div></a>
+        <p style="font-family:var(--f-sans);font-size:13px;color:#b2b9c1;line-height:1.55;margin:20px 0 0;max-width:380px" data-i18n="common.footer.description">A 6,500 m&#178; OEM/ODM manufacturer in Huizhou, Guangdong. Silicone and plastic kitchenware and collapsible products since 2003.</p>
+      </div>
+      <div><h4 data-i18n="common.footer.company">Company</h4><ul><li><a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a></li><li><a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a></li><li><a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a></li><li><a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a></li></ul></div>
+      <div><h4 data-i18n="common.footer.catalog">Catalog</h4><ul><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogSilicone">Silicone</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogPlastic">Plastic</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCollapsible">Collapsible</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCustom">Custom OEM</a></li></ul></div>
+      <div><h4 data-i18n="common.footer.contact">Contact</h4><ul><li><a data-route="contact" href="contact.html">+86 150 1809 1819</a></li><li><a data-route="contact" href="contact.html">admin@hzhesheng.com.cn</a></li><li data-i18n="common.footer.city">Huizhou &middot; Guangdong &middot; CN</li></ul></div>
+    </div>
+    <div class="fbot"><span data-i18n="common.footer.copyright">&copy; 2026 Dingsheng Plastic &amp; Silicone Co., Ltd.</span><span data-i18n="common.footer.shipping">Made in Huizhou &middot; Shipped worldwide</span></div>
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  const state = {
+    material: null,
+    category: null,
+    service: new Set(),
+    cert: new Set()
+  };
+
+  const cards = Array.from(document.querySelectorAll(".grid .pc"));
+  const emptyEl = document.querySelector(".grid .empty");
+  const chipsEl = document.querySelector(".bar .chips");
+  const labelEl = document.querySelector(".bar .active-label");
+  const noFiltersEl = document.querySelector(".bar .no-filters");
+  const showingEl = document.querySelector(".pager .showing");
+  const pagesEl = document.getElementById("js-pages");
+  const sortEl = document.querySelector(".sort");
+  const PAGE_SIZE = 12;
+  let currentPage = 1;
+
+  function getLocale() {
+    const lang = window.DS_I18N?.getCurrentLang?.() || "en";
+    return window.DS_LOCALES?.[lang]?.products || window.DS_LOCALES?.en?.products;
+  }
+
+  function getProductCode(card) {
+    if (!card.dataset.productCode) {
+      const refText = card.querySelector(".ref")?.textContent || "";
+      card.dataset.productCode = refText.split("·")[0].trim();
+    }
+    return card.dataset.productCode;
+  }
+
+  function getProductCode(card) {
+    const cached = card.dataset.productCode || "";
+    if (/^DS-[A-Z0-9]+-\d+$/i.test(cached)) {
+      return cached.toUpperCase();
+    }
+
+    const refText = card.querySelector(".ref")?.textContent || "";
+    const match = refText.match(/^DS-[A-Z0-9]+-\d+/i);
+    card.dataset.productCode = match ? match[0].toUpperCase() : "";
+    return card.dataset.productCode;
+  }
+
+  function applyProductTexts(locale) {
+    const catalog = locale.catalog || {};
+
+    cards.forEach((card) => {
+      const code = getProductCode(card);
+      const item = catalog[code];
+      if (!item) return;
+
+      const refEl = card.querySelector(".ref");
+      const nameEl = card.querySelector(".nm");
+      const descEl = card.querySelector(".desc");
+      const badgeEl = card.querySelector(".lab");
+      const imgEl = card.querySelector("img");
+
+      if (refEl) refEl.textContent = item.ref;
+      if (nameEl) nameEl.textContent = item.name;
+      if (descEl) descEl.textContent = item.desc;
+      if (badgeEl && item.badge) badgeEl.textContent = item.badge;
+      if (imgEl && item.alt) imgEl.alt = item.alt;
+    });
+  }
+
+  function matches(card) {
+    const mat = card.dataset.material || "";
+    const cat = card.dataset.category || "";
+    const svc = (card.dataset.service || "").split(" ");
+    const cert = (card.dataset.cert || "").split(" ");
+
+    if (state.material && mat !== state.material) return false;
+    if (state.category && cat !== state.category) return false;
+    if (state.service.size > 0 && ![...state.service].some((item) => svc.includes(item))) return false;
+    if (state.cert.size > 0 && ![...state.cert].some((item) => cert.includes(item))) return false;
+    return true;
+  }
+
+  function sortCards(list) {
+    if (sortEl.value === "ref") {
+      return [...list].sort((a, b) =>
+        a.querySelector(".ref").textContent.localeCompare(b.querySelector(".ref").textContent)
+      );
+    }
+    return [...list];
+  }
+
+  function renderPages(totalPages, locale) {
+    pagesEl.innerHTML = "";
+    if (totalPages <= 1) {
+      const only = document.createElement("a");
+      only.className = "act";
+      only.textContent = "1";
+      pagesEl.appendChild(only);
+      return;
+    }
+
+    const addBtn = (label, page, active) => {
+      const anchor = document.createElement("a");
+      anchor.textContent = label;
+      if (active) anchor.className = "act";
+      if (page !== null) {
+        anchor.addEventListener("click", () => {
+          currentPage = page;
+          render();
+        });
+      } else {
+        anchor.style.pointerEvents = "none";
+      }
+      pagesEl.appendChild(anchor);
+    };
+
+    const addEllipsis = () => {
+      const span = document.createElement("a");
+      span.textContent = "...";
+      span.style.pointerEvents = "none";
+      pagesEl.appendChild(span);
+    };
+
+    if (currentPage > 1) addBtn(locale.pagerPrev, currentPage - 1, false);
+
+    const pages = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1].filter((page) => page >= 1 && page <= totalPages));
+    let previous = 0;
+
+    [...pages].sort((a, b) => a - b).forEach((page) => {
+      if (page - previous > 1) addEllipsis();
+      addBtn(String(page), page, page === currentPage);
+      previous = page;
+    });
+
+    if (currentPage < totalPages) addBtn(locale.pagerNext, currentPage + 1, false);
+  }
+
+  function makeChip(label, onRemove, locale) {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.innerHTML = `${label} <span class="x">${locale.chipRemove}</span>`;
+    chip.querySelector(".x").addEventListener("click", (event) => {
+      event.preventDefault();
+      onRemove();
+      updateAll();
+    });
+    return chip;
+  }
+
+  function updateChips(locale) {
+    chipsEl.innerHTML = "";
+    const add = (label, fn) => chipsEl.appendChild(makeChip(label, fn, locale));
+
+    if (state.material) add(locale.labels.material[state.material], () => { state.material = null; });
+    if (state.category) add(locale.labels.category[state.category], () => { state.category = null; });
+    state.service.forEach((item) => add(locale.labels.service[item], () => state.service.delete(item)));
+    state.cert.forEach((item) => add(locale.labels.cert[item], () => state.cert.delete(item)));
+
+    const hasFilters = chipsEl.children.length > 0;
+    labelEl.style.display = hasFilters ? "" : "none";
+    noFiltersEl.style.display = hasFilters ? "none" : "";
+  }
+
+  function updateSidebar() {
+    document.querySelectorAll(".side .row[data-filter-type]").forEach((row) => {
+      const { filterType: type, filterValue: value } = row.dataset;
+      row.classList.toggle(
+        "act",
+        (type === "material" && state.material === value) ||
+          (type === "category" && state.category === value)
+      );
+    });
+
+    document.querySelectorAll(".side .check[data-filter-type]").forEach((item) => {
+      const { filterType: type, filterValue: value } = item.dataset;
+      const box = item.querySelector(".box");
+      const on =
+        (type === "service" && state.service.has(value)) ||
+        (type === "cert" && state.cert.has(value));
+      box.classList.toggle("on", on);
+      box.textContent = on ? "x" : " ";
+    });
+  }
+
+  function render() {
+    const locale = getLocale();
+    const visible = sortCards(cards.filter(matches));
+    const total = visible.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end = Math.min(start + PAGE_SIZE, total);
+    const grid = document.querySelector(".grid");
+
+    cards.forEach((card) => {
+      card.style.display = "none";
+    });
+    visible.slice(start, end).forEach((card) => {
+      card.style.display = "";
+      grid.appendChild(card);
+    });
+
+    emptyEl.style.display = total === 0 ? "block" : "none";
+
+    if (total === 0) {
+      showingEl.textContent = locale.showingNone;
+    } else {
+      showingEl.textContent = locale.showingTemplate
+        .replace("{start}", String(start + 1))
+        .replace("{end}", String(end))
+        .replace("{total}", String(total));
+    }
+
+    renderPages(totalPages, locale);
+  }
+
+  function updateAll() {
+    const locale = getLocale();
+    currentPage = 1;
+    applyProductTexts(locale);
+    updateSidebar();
+    updateChips(locale);
+    render();
+  }
+
+  document.querySelectorAll(".side .row[data-filter-type]").forEach((row) => {
+    row.addEventListener("click", () => {
+      const { filterType: type, filterValue: value } = row.dataset;
+      if (type === "material") state.material = state.material === value ? null : value;
+      if (type === "category") state.category = state.category === value ? null : value;
+      updateAll();
+    });
+  });
+
+  document.querySelectorAll(".side .check[data-filter-type]").forEach((item) => {
+    item.addEventListener("click", () => {
+      const { filterType: type, filterValue: value } = item.dataset;
+      if (type === "service") {
+        state.service.has(value) ? state.service.delete(value) : state.service.add(value);
+      }
+      if (type === "cert") {
+        state.cert.has(value) ? state.cert.delete(value) : state.cert.add(value);
+      }
+      updateAll();
+    });
+  });
+
+  sortEl.addEventListener("change", () => render());
+  document.addEventListener("ds:language-applied", () => {
+    const locale = getLocale();
+    applyProductTexts(locale);
+    updateChips(locale);
+    render();
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".grid a.pc").forEach((card) => {
+      card.removeAttribute("href");
+      card.setAttribute("aria-disabled", "true");
+      card.tabIndex = -1;
+    });
+    updateAll();
+  });
+})();
+</script>
+</body>
+</html>

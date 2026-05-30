@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title data-i18n="common.metaTitle">Dingsheng &middot; Plastic &amp; Silicone Co., Ltd.</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/tokens.css" />
+<link rel="stylesheet" href="shared/site.css" />
+<script src="shared/locales.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<style>
+  .hero{position:relative;height:880px;overflow:hidden;border-bottom:1px solid var(--rule);background:#000}
+  .hero-img{position:absolute;inset:0;background-image:url("shared/img/products/product-hero.jpg");background-size:cover;background-position:center;opacity:.55}
+  .hero-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.4) 0%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.95) 100%)}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(244,241,234,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,241,234,.04) 1px,transparent 1px);background-size:120px 120px;pointer-events:none}
+  .hero-tag{position:absolute;top:48px;left:32px;font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase}
+  .hero-tag::before{content:"";display:inline-block;width:32px;height:1px;background:var(--accent);vertical-align:middle;margin-right:14px;margin-bottom:3px}
+  .hero-meta{position:absolute;top:48px;right:32px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;text-align:right;line-height:2;color:var(--muted)}
+  .hero-meta .v{color:var(--fg);font-weight:600}
+  .hero-meta .lab{color:var(--accent)}
+  .hero-h{position:absolute;left:32px;right:32px;top:160px;font-family:var(--f-display);font-weight:900;font-size:230px;line-height:.86;letter-spacing:-.05em;color:var(--fg);text-transform:uppercase;margin:0;text-wrap:balance}
+  .hero-h .hl{color:var(--accent);display:block}
+  .hero-foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);background:rgba(10,10,10,.92);backdrop-filter:blur(8px)}
+  .hero-foot .it{padding:24px 28px;border-right:1px solid var(--rule);display:flex;gap:16px;align-items:baseline}
+  .hero-foot .it:last-child{border-right:none}
+  .hero-foot .n{font-family:var(--f-display);font-weight:900;font-size:54px;line-height:1;letter-spacing:-.03em;color:var(--fg)}
+  .hero-foot .n sup{font-size:20px;color:var(--accent);vertical-align:16px;margin-left:2px}
+  .hero-foot .l{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5;margin-top:4px}
+  .hero-foot .l .sub{display:block;color:var(--fg-dim);font-family:var(--f-sans);font-size:13px;letter-spacing:0;text-transform:none;margin-top:4px}
+
+  section{padding:120px 32px;border-bottom:1px solid var(--rule)}
+  .sec-head{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:start;margin-bottom:72px;padding-top:24px;border-top:1px solid var(--rule)}
+  .sec-head .lead{display:flex;flex-direction:column;gap:18px;padding-top:6px;position:relative;overflow:hidden}
+  .sec-head .lead::before{content:"";position:absolute;left:0;top:0;width:48px;height:3px;background:var(--accent)}
+  .sec-head .num{font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-top:22px}
+  .sec-head .num .big{display:block;font-family:var(--f-display);font-weight:900;font-size:88px;line-height:.85;letter-spacing:-.04em;color:var(--fg);margin-top:8px}
+  .sec-head .body{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:end}
+  .sec-head h2{font-family:var(--f-display);font-weight:900;font-size:60px;letter-spacing:-.03em;line-height:1.08;margin:0;color:var(--fg);text-transform:uppercase;text-wrap:balance}
+  .sec-head h2 .hl{color:var(--accent)}
+  .sec-head .right{font-family:var(--f-sans);font-size:17px;line-height:1.6;color:var(--fg-dim);padding-bottom:8px;max-width:420px}
+
+  .caps{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .cap{grid-column:span 6;background:var(--bg-2);border:1px solid var(--rule);position:relative;overflow:hidden;min-height:440px}
+  .cap .ph{height:260px;background-size:cover;background-position:center}
+  .cap .body{padding:28px 28px 32px}
+  .cap .lab{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+  .cap h3{font-family:var(--f-display);font-weight:800;font-size:36px;letter-spacing:-.02em;line-height:1;margin:0 0 16px;text-transform:uppercase}
+  .cap p{font-family:var(--f-sans);font-size:15px;line-height:1.55;color:var(--fg-dim);margin:0 0 22px;max-width:480px}
+  .cap .specs{display:flex;gap:32px;border-top:1px solid var(--rule);padding-top:18px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .cap .specs .v{display:block;font-family:var(--f-display);font-weight:700;font-size:24px;color:var(--fg);letter-spacing:-.01em;margin-top:6px;text-transform:none}
+  .cap.full{grid-column:span 12;min-height:260px;display:grid;grid-template-columns:1.4fr 1fr;background:var(--accent);color:#0a0a0a;border:none}
+  .cap.full .body{padding:48px}
+  .cap.full h3{color:#0a0a0a;font-size:64px;letter-spacing:-.03em}
+  .cap.full p{color:#0a0a0a;font-size:17px;max-width:560px;margin-bottom:32px}
+  .cap.full .lab{color:#0a0a0a}
+  .cap.full .ph{height:auto;background-image:url("shared/img/factory/mixing-room.jpg")}
+
+  .prod-strip{padding:0 32px 120px}
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .prod{background:var(--bg-2);border:1px solid var(--rule);overflow:hidden;cursor:default}
+  .prod .ph{aspect-ratio:1;background-size:cover;background-position:center;background-color:#222}
+  .prod .body{padding:18px 20px 22px}
+  .prod .ref{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+  .prod h4{font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:-.01em;margin:0 0 6px;line-height:1.2}
+  .prod .moq{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+  .process{background:var(--bg-2)}
+  .proc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .pstep{background:var(--bg);padding:32px 24px 36px;position:relative;min-height:240px}
+  .pstep .nm{font-family:var(--f-display);font-weight:900;font-size:14px;color:var(--accent);letter-spacing:.16em;line-height:1}
+  .pstep .nm::after{content:"";display:block;width:24px;height:2px;background:var(--accent);margin-top:12px}
+  .pstep h4{font-family:var(--f-display);font-weight:800;font-size:22px;margin:24px 0 14px;letter-spacing:-.01em;line-height:1.1;text-transform:uppercase}
+  .pstep p{font-family:var(--f-sans);font-size:13px;line-height:1.55;color:var(--fg-dim);margin:0}
+
+  .qua{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+  .qua-img{position:relative;height:620px;background:url("shared/img/factory/factory-floor.jpg") center/cover}
+  .qua-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.6))}
+  .qua-img .stamp{position:absolute;left:24px;bottom:24px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--fg);text-transform:uppercase;line-height:1.8;z-index:2}
+  .qua-img .stamp .acc{color:var(--accent)}
+  .qua-tags{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:24px}
+  .qua-tag{background:var(--bg-2);border:1px solid var(--rule);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .qua-tag .v{color:var(--fg);font-family:var(--f-display);font-weight:700;font-size:14px}
+
+  .brands{background:#000}
+  .brand-grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule)}
+  .brand-cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:36px 24px;display:grid;place-items:center;min-height:120px;font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--fg);text-align:center}
+  .brand-cell:nth-child(6n){border-right:none}
+  .brand-cell.last-row{border-bottom:none}
+
+  .geo{background:var(--bg-2);display:grid;grid-template-columns:1fr 1fr;gap:0;border:none;padding:0}
+  .geo .l{padding:96px 64px 96px 32px}
+  .geo .r{background:#000;padding:0;position:relative;min-height:560px;overflow:hidden}
+  .geo .r .mapimg{position:absolute;inset:0;background:url("shared/img/factory/hydraulic-press.jpg") center/cover;opacity:.4}
+  .geo .r .ovl{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,90,31,.15),rgba(10,10,10,.6))}
+  .geo .r .coord{position:absolute;top:32px;left:32px;right:32px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--fg);text-transform:uppercase;line-height:2;display:flex;justify-content:space-between}
+  .geo .r .pin{position:absolute;top:52%;left:48%;width:18px;height:18px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 8px rgba(255,90,31,.2),0 0 0 24px rgba(255,90,31,.08)}
+  .geo .r .pin::after{content:"";position:absolute;top:50%;left:50%;width:140px;height:1px;background:var(--accent);transform-origin:0 50%}
+  .geo .r .addr{position:absolute;bottom:32px;left:32px;right:32px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--fg);text-transform:uppercase;line-height:1.8;border-top:1px solid var(--rule-2);padding-top:16px}
+  .geo h2{font-family:var(--f-display);font-weight:900;font-size:88px;letter-spacing:-.03em;line-height:.9;margin:24px 0 24px;text-transform:uppercase}
+  .geo h2 .hl{color:var(--accent)}
+  .geo p{font-family:var(--f-sans);font-size:17px;line-height:1.55;color:var(--fg-dim);max-width:480px;margin:0 0 32px}
+  .geo .rows{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:32px}
+  .geo .rows .row{background:var(--bg);padding:18px 22px;display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center}
+  .geo .rows .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .geo .rows .v{font-family:var(--f-display);font-weight:600;font-size:16px;color:var(--fg)}
+  .geo .rows .v.acc{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="01 Home" data-i18n-screen-label="home.screenLabel">
+
+  <div class="term">
+    <span data-i18n="common.termLocation">Huizhou &middot; Guangdong &middot; CN &middot; 23&deg;06&prime;N 114&deg;41&prime;E</span>
+    <div class="right">
+      <span class="ok" data-i18n="common.termStatus">Factory online &middot; Shift 2 / 3</span>
+      <span data-i18n="common.termInquiry">OEM / ODM inquiries open</span>
+      <span class="lang"><span class="curr">EN</span><a href="index.html?lang=zh" lang="zh-CN">中文</a></span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" data-route="index" href="index.html">
+      <div class="mk">D</div>
+      <div>
+        <div class="nm">DINGSHENG</div>
+        <div class="sb" data-i18n="common.headerBrandSub">Plastic &amp; Silicone Co., Ltd. &middot; Est. 2003</div>
+      </div>
+    </a>
+    <nav class="m">
+      <a data-route="index" href="index.html" class="act" data-i18n="common.nav.home">Home</a>
+      <a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a>
+      <a data-route="products" href="products.html" data-i18n="common.nav.products">Products</a>
+      <a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a>
+      <a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a>
+      <a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a>
+      <a data-route="contact" href="contact.html" data-i18n="common.nav.contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="phone">+86 150 1809 1819</span>
+      <a data-route="contact" href="contact.html" class="b" data-i18n="common.quote">Request Quote</a>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:0;border-bottom:1px solid var(--rule)">
+    <div class="hero-img"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-tag" data-i18n="home.heroTag">Factory Direct &middot; OEM / ODM</div>
+    <div class="hero-meta" data-i18n-html="home.heroMeta">
+      <span class="lab">Ref</span> &middot; <span class="v">DS-2003-CN-GD</span><br>
+      <span class="lab">Lat</span> <span class="v">23.1061</span> / <span class="lab">Lon</span> <span class="v">114.6818</span><br>
+      <span class="v">ISO 9001</span> &middot; <span class="v">FDA</span> &middot; <span class="v">LFGB</span> &middot; <span class="v">SGS</span>
+    </div>
+    <h1 class="hero-h" data-i18n-html="home.heroTitle">Twenty years<br>built on the<br><span class="hl">factory floor.</span></h1>
+    <div class="hero-foot">
+      <div class="it">
+        <div class="n">20<sup>yrs</sup></div>
+        <div class="l" data-i18n-html="home.heroStat1">Manufacturer<span class="sub">Continuous operation since 2003.</span></div>
+      </div>
+      <div class="it">
+        <div class="n">6,500<sup>m&#178;</sup></div>
+        <div class="l" data-i18n-html="home.heroStat2">Modern factory<span class="sub">Two-story plant, Huiyang District.</span></div>
+      </div>
+      <div class="it">
+        <div class="n">100<sup>+</sup></div>
+        <div class="l" data-i18n-html="home.heroStat3">Skilled employees<span class="sub">3 engineers and 5 QC operators.</span></div>
+      </div>
+      <div class="it">
+        <div class="n">40<sup>+</sup></div>
+        <div class="l" data-i18n-html="home.heroStat4">Brand partners<span class="sub">US, EU, AU, JP retail &amp; outdoor.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-band" style="padding:72px 32px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr auto;gap:64px;align-items:start">
+    <div style="font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase" data-i18n="home.introKick">Factory Direct &middot; OEM / ODM</div>
+    <p style="font-family:var(--f-sans);font-size:22px;line-height:1.45;color:var(--fg);max-width:780px;margin:0;text-wrap:balance" data-i18n-html="home.introBody">Silicone and plastic kitchenware, collapsible products and custom OEM goods engineered in-house and shipped from Huizhou to <span style="color:var(--accent)">OXO, Walmart, Sea to Summit, Woll, Scentsy</span> and over forty other brands worldwide.</p>
+    <div style="display:flex;gap:14px;align-items:center;align-self:end">
+      <a data-route="products" href="products.html" class="btn-s" data-i18n="home.introPrimary">View Catalog &rarr;</a>
+      <a data-route="contact" href="contact.html" class="btn-p" data-i18n="home.introSecondary">Start an Inquiry &rarr;</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="lead">
+        <div class="num" data-i18n-html="home.capabilitiesNum">01 <span class="big">Capabilities</span></div>
+      </div>
+      <div class="body">
+        <h2 data-i18n-html="home.capabilitiesTitle">Two materials.<br>One <span class="hl">factory.</span></h2>
+        <div class="right" data-i18n="home.capabilitiesCopy">Silicone compression and plastic injection live under the same roof, sharing engineering, tooling, mix, QC and pack-out. Order both, ship one carton.</div>
+      </div>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <div class="ph" style="background-image:url('shared/img/factory/silicone-press.jpg')"></div>
+        <div class="body" data-i18n-html="home.capCard1">
+          <div class="lab">A &middot; Silicone</div>
+          <h3>Silicone workshop</h3>
+          <p>Ten compression-molding presses, 80-plate hydraulic. Silicone over-mold with nylon, ABS or stainless inserts. Pantone color matching in-house.</p>
+          <div class="specs">
+            <div>Presses<span class="v">10</span></div>
+            <div>Hardness<span class="v">20-80 ShA</span></div>
+            <div>Tonnage<span class="v">200-500 T</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">
+        <div class="ph" style="background-image:url('shared/img/factory/injection-machines.jpg')"></div>
+        <div class="body" data-i18n-html="home.capCard2">
+          <div class="lab">B &middot; Plastic</div>
+          <h3>Plastic workshop</h3>
+          <p>Ten injection machines, 50T to 350T. Food-grade PP, PE, ABS, PCTG, Tritan. Multi-cavity tooling and assembly cells.</p>
+          <div class="specs">
+            <div>Machines<span class="v">10</span></div>
+            <div>Tonnage<span class="v">50-350 T</span></div>
+            <div>Auto arms<span class="v">6+</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">
+        <div class="ph" style="background-image:url('shared/img/factory/mixing-room.jpg')"></div>
+        <div class="body" data-i18n-html="home.capCard3">
+          <div class="lab">C &middot; Material &amp; Color</div>
+          <h3>In-house mixing</h3>
+          <p>Silicone compounding, color mixing and cutting all done on-site. Food-grade FDA / LFGB raw material only. Pantone or sample-matched color with &Delta;E &le; 1.5 control.</p>
+          <div class="specs">
+            <div>Standard<span class="v">FDA / LFGB</span></div>
+            <div>Color match<span class="v">Pantone</span></div>
+            <div>&Delta;E<span class="v">&le; 1.5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">
+        <div class="ph" style="background-image:url('shared/img/factory/printing-dept.jpg')"></div>
+        <div class="body" data-i18n-html="home.capCard4">
+          <div class="lab">D &middot; Logo Printing</div>
+          <h3>In-house printing</h3>
+          <p>Pad-print, silk-screen and laser logo direct on silicone, plastic or metal inserts inside the factory. Food-grade FDA / LFGB printing ink. Pantone color or sample-matched.</p>
+          <div class="specs">
+            <div>Methods<span class="v">Pad / Screen / Laser</span></div>
+            <div>Ink<span class="v">FDA / LFGB</span></div>
+            <div>Substrate<span class="v">Si &middot; PP &middot; Metal</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap full">
+        <div class="body" data-i18n-html="home.capCard5">
+          <div class="lab">E &middot; Custom OEM / ODM</div>
+          <h3>From your<br>drawing to<br>retail-ready.</h3>
+          <p>Send a 2D / 3D file or a physical sample. Engineering returns DFM notes inside 48 hours. Sample tooling in 7-14 days. Retail-ready pack-out and PDF QC report on every carton.</p>
+          <a data-route="contact" href="contact.html" style="background:#0a0a0a;color:var(--accent);padding:16px 22px;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;display:inline-block">Start an Inquiry &rarr;</a>
+        </div>
+        <div class="ph"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--rule);padding-bottom:0">
+    <div class="sec-head">
+      <div class="lead">
+        <div class="num" data-i18n-html="home.productsNum">02 <span class="big">Products</span></div>
+      </div>
+      <div class="body">
+        <h2 data-i18n-html="home.productsTitle">What we<br>make.</h2>
+        <div class="right"><a data-route="products" href="products.html" style="font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:4px" data-i18n="home.productsCta">Full catalog &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="prod-strip">
+    <div class="prod-grid">
+      <div class="prod">
+        <div class="ph" style="background-image:url('shared/img/products/catalog/silicone-baby-cup.jpg')"></div>
+        <div class="body" data-i18n-html="home.productCard1">
+          <div class="ref">DS-SI-001 &middot; Silicone</div>
+          <h4>Collapsible Cup &middot; 250 ml</h4>
+          <div class="moq">Catalog reference &middot; OEM/ODM</div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="ph" style="background-image:url('shared/img/products/product-hero.jpg')"></div>
+        <div class="body" data-i18n-html="home.productCard2">
+          <div class="ref">DS-SI-204 &middot; Silicone</div>
+          <h4>Collapsible Travel Bowl</h4>
+          <div class="moq">Catalog reference &middot; OEM/ODM</div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="ph" style="background-image:url('shared/img/products/catalog/plastic-cutlery-set.jpg')"></div>
+        <div class="body" data-i18n-html="home.productCard3">
+          <div class="ref">DS-PL-001 &middot; Plastic</div>
+          <h4>Plastic Cutlery Set</h4>
+          <div class="moq">Catalog reference &middot; OEM/ODM</div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="ph" style="background-image:url('shared/img/products/catalog/utensil-set-6pc.jpg')"></div>
+        <div class="body" data-i18n-html="home.productCard4">
+          <div class="ref">DS-SI-015 &middot; Silicone</div>
+          <h4>Utensil Set &middot; 6-piece</h4>
+          <div class="moq">Catalog reference &middot; OEM/ODM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="process">
+    <div class="sec-head">
+      <div class="lead">
+        <div class="num" data-i18n-html="home.processNum">03 <span class="big">Process</span></div>
+      </div>
+      <div class="body">
+        <h2 data-i18n-html="home.processTitle">Drawing to<br>dock in <span class="hl">six steps.</span></h2>
+        <div class="right" data-i18n="home.processCopy">One factory, one supervisor, one PO. No middlemen, no surprise tooling lead-time, no surprise QC reports.</div>
+      </div>
+    </div>
+    <div class="proc-grid">
+      <div class="pstep" data-i18n-html="home.processStep1"><div class="nm">Step 01</div><h4>Drawing<br>review</h4><p>Engineering reviews your 2D / 3D file. Returns DFM notes, quote and lead-time inside 48 hours.</p></div>
+      <div class="pstep" data-i18n-html="home.processStep2"><div class="nm">Step 02</div><h4>Sample<br>tooling</h4><p>Aluminum sample mold cut. Three trial shots, two iterations, approved sample shipped in 7-14 days.</p></div>
+      <div class="pstep" data-i18n-html="home.processStep3"><div class="nm">Step 03</div><h4>Material<br>mix &amp; color</h4><p>FDA / LFGB resin and silicone. Pantone color matched in our mix room with &Delta;E &le; 1.5.</p></div>
+      <div class="pstep" data-i18n-html="home.processStep4"><div class="nm">Step 04</div><h4>Mold &amp;<br>print</h4><p>Compression or injection. Pad-print, silk-screen or laser logo. IPQC every 30 minutes.</p></div>
+      <div class="pstep" data-i18n-html="home.processStep5"><div class="nm">Step 05</div><h4>QC<br>inspection</h4><p>5 QC operators. AQL 1.0 critical / 2.5 major / 4.0 minor. One-page report on every lot.</p></div>
+      <div class="pstep" data-i18n-html="home.processStep6"><div class="nm">Step 06</div><h4>Pack &amp;<br>ship</h4><p>Retail-ready pack-out. FOB Shenzhen or Guangzhou. Trade Assurance and L/C accepted.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="lead">
+        <div class="num" data-i18n-html="home.qualityNum">04 <span class="big">Quality</span></div>
+      </div>
+      <div class="body">
+        <h2 data-i18n-html="home.qualityTitle">QC is a<br><span class="hl">department,</span><br>not a step.</h2>
+        <div class="right" data-i18n="home.qualityCopy">Five dedicated QC operators across IQC, IPQC and OQC. One-page PDF report on every carton. BSCI, SMETA and brand-specific audits welcome any working day.</div>
+      </div>
+    </div>
+    <div class="qua">
+      <div class="qua-img">
+        <div class="stamp" data-i18n-html="home.qualityStamp"><span class="acc">On the floor</span><br>3 engineers &middot; 5 QC operators<br>Inspection room &middot; second floor</div>
+      </div>
+      <div>
+        <p style="font-family:var(--f-sans);font-size:17px;line-height:1.6;color:var(--fg-dim);margin:0 0 24px" data-i18n="home.qualityBody">Food-grade certified and brand-audit ready. Every batch tested against COA. Per-lot QC reports ship with the carton so buyer-side incoming inspection takes minutes, not days.</p>
+        <div class="qua-tags">
+          <div class="qua-tag" data-i18n-html="home.qualityTag1">ISO 9001 : 2015<span class="v">Certified</span></div>
+          <div class="qua-tag" data-i18n-html="home.qualityTag2">FDA 21 CFR 177.2600<span class="v">Certified</span></div>
+          <div class="qua-tag" data-i18n-html="home.qualityTag3">LFGB &sect;30 / &sect;31<span class="v">Certified</span></div>
+          <div class="qua-tag" data-i18n-html="home.qualityTag4">BSCI Audit<span class="v">Welcome</span></div>
+          <div class="qua-tag" data-i18n-html="home.qualityTag5">On-time shipment 2025<span class="v">99.4%</span></div>
+          <div class="qua-tag" data-i18n-html="home.qualityTag6">Field defect rate<span class="v">0.18%</span></div>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:32px">
+          <a data-route="quality" href="quality.html" class="btn-p" data-i18n="home.qualityPrimary">QC Process &rarr;</a>
+          <a data-route="certificates" href="certificates.html" class="btn-s" data-i18n="home.qualitySecondary">All Certificates &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands">
+    <div class="sec-head">
+      <div class="lead">
+        <div class="num" data-i18n-html="home.brandsNum">05 <span class="big">Partners</span></div>
+      </div>
+      <div class="body">
+        <h2 data-i18n-html="home.brandsTitle">Quietly<br>cooperating with<br><span class="hl">your favorite brands.</span></h2>
+        <div class="right" data-i18n="home.brandsCopy">Twenty years of OEM and ODM for kitchenware, outdoor and lifestyle brands across the US, EU, AU and JP. NDA on file; these are the ones we can name.</div>
+      </div>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-cell">OXO</div>
+      <div class="brand-cell">Walmart</div>
+      <div class="brand-cell">Sea to Summit</div>
+      <div class="brand-cell">Woll</div>
+      <div class="brand-cell">Kaiser</div>
+      <div class="brand-cell">Tovolo</div>
+      <div class="brand-cell last-row">Ototo</div>
+      <div class="brand-cell last-row">Scentsy</div>
+      <div class="brand-cell last-row">IKEA*</div>
+      <div class="brand-cell last-row">Target*</div>
+      <div class="brand-cell last-row">Leku&eacute;*</div>
+      <div class="brand-cell last-row" style="color:var(--muted);font-size:14px;letter-spacing:.14em;text-transform:uppercase" data-i18n="home.brandsNda">+ 30 under NDA</div>
+    </div>
+    <p style="font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:18px" data-i18n="home.brandsNote">* Indirect supply via licensed import partners. Marks belong to their respective owners.</p>
+  </section>
+
+  <section class="geo">
+    <div class="l">
+      <div class="ki" data-i18n="home.geoKick">Locate us</div>
+      <h2 data-i18n-html="home.geoTitle">One factory.<br><span class="hl">Open gate.</span></h2>
+      <p data-i18n="home.geoBody">Yuandong Management Zone, Xinxu Town, Huiyang District. Around 40 minutes from Shenzhen, 90 minutes from Hong Kong and 3 hours from Guangzhou. Auditors welcome any working day.</p>
+      <div class="rows">
+        <div class="row"><span class="k" data-i18n="home.geoPhoneKey">Phone &middot; WhatsApp</span><span class="v acc">+86 150 1809 1819</span></div>
+        <div class="row"><span class="k" data-i18n="home.geoSalesKey">Sales &middot; Email</span><span class="v">admin@hzhesheng.com.cn</span></div>
+        <div class="row"><span class="k" data-i18n="home.geoTelKey">Telephone</span><span class="v">+86 752 381 2369</span></div>
+        <div class="row"><span class="k" data-i18n="home.geoHoursKey">Hours</span><span class="v" data-i18n="home.geoHoursValue">Mon-Sat &middot; 09:00-18:00 CST</span></div>
+        <div class="row"><span class="k" data-i18n="home.geoShippingKey">Shipping</span><span class="v" data-i18n="home.geoShippingValue">FOB Shenzhen &middot; Guangzhou</span></div>
+      </div>
+      <div style="display:flex;gap:14px;margin-top:32px">
+        <a data-route="contact" href="contact.html" class="btn-p" data-i18n="home.geoPrimary">Send Inquiry &rarr;</a>
+        <a data-route="factory" href="factory.html" class="btn-s" data-i18n="home.geoSecondary">Tour the Floor &rarr;</a>
+      </div>
+    </div>
+    <div class="r">
+      <div class="mapimg"></div>
+      <div class="ovl"></div>
+      <div class="coord">
+        <span data-i18n="home.geoCoord">23&deg;06&prime;N &middot; 114&deg;41&prime;E</span>
+        <span style="color:var(--accent)" data-i18n="home.geoHq">DS &middot; HQ</span>
+      </div>
+      <div class="pin"></div>
+      <div class="addr" data-i18n-html="home.geoAddress">Yuandong Management Zone &middot; Xinxu Town<br>Huiyang District &middot; Huizhou City &middot; 516223<br>Guangdong &middot; China</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ftop">
+      <div>
+        <a class="brand" data-route="index" href="index.html">
+          <div class="mk">D</div>
+          <div>
+            <div class="nm">DINGSHENG</div>
+            <div class="sb" data-i18n="common.footerBrandSub">Plastic &amp; Silicone Co., Ltd.</div>
+          </div>
+        </a>
+        <p style="font-family:var(--f-sans);font-size:14px;color:var(--fg-dim);line-height:1.55;margin:24px 0 0;max-width:380px" data-i18n="common.footer.description">A 6,500 m&#178; OEM/ODM manufacturer in Huizhou, Guangdong. Silicone and plastic kitchenware and collapsible products since 2003.</p>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.company">Company</h4>
+        <ul>
+          <li><a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a></li>
+          <li><a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a></li>
+          <li><a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a></li>
+          <li><a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.catalog">Catalog</h4>
+        <ul>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogSilicone">Silicone</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogPlastic">Plastic</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCollapsible">Collapsible</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCustom">Custom OEM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.contact">Contact</h4>
+        <ul>
+          <li><a data-route="contact" href="contact.html">+86 150 1809 1819</a></li>
+          <li><a data-route="contact" href="contact.html">admin@hzhesheng.com.cn</a></li>
+          <li data-i18n="common.footer.city">Huizhou &middot; Guangdong &middot; CN</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span data-i18n="common.footer.copyright">&copy; 2026 Dingsheng Plastic &amp; Silicone Co., Ltd.</span>
+      <span data-i18n="common.footer.shipping">Made in Huizhou &middot; Shipped worldwide</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

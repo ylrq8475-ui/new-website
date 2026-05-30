@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title data-i18n="certificates.metaTitle">Dingsheng | Certificates</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/tokens.css" />
+<link rel="stylesheet" href="shared/site.css" />
+<script src="shared/locales.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<style>
+  .ph-h{padding:80px 32px 64px;border-bottom:1px solid var(--rule);position:relative}
+  .ph-h .crumbs{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:32px}
+  .ph-h .crumbs .cur{color:var(--accent)}
+  .ph-h .grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}
+  .ph-h h1{font-family:var(--f-display);font-weight:900;font-size:160px;letter-spacing:-.045em;line-height:.86;margin:0;text-transform:uppercase}
+  .ph-h h1 .hl{color:var(--accent)}
+  .ph-h .meta{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;line-height:2;text-align:right}
+  .ph-h .meta .v{color:var(--fg);font-weight:600}
+  .ph-h .meta .lab{color:var(--accent)}
+  .ph-h .lead{font-family:var(--f-sans);font-size:18px;line-height:1.55;color:var(--fg-dim);max-width:760px;margin:32px 0 0}
+  .tags{display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg-2);border-bottom:1px solid var(--rule)}
+  .tags .t{padding:28px 24px;border-right:1px solid var(--rule);position:relative}
+  .tags .t:last-child{border-right:none}
+  .tags .t .l{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+  .tags .t .v{font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--fg);line-height:1.1}
+  .tags .t .v .acc{color:var(--accent)}
+  .tags .t .s{font-family:var(--f-mono);font-size:10px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+  section.wall,section.partners,section.table{padding:96px 32px;border-bottom:1px solid var(--rule)}
+  section.partners{background:var(--bg-2)}
+  .sec-head{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:end;margin-bottom:56px}
+  .sec-head .num{font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase}
+  .sec-head h2{font-family:var(--f-display);font-weight:900;font-size:72px;letter-spacing:-.03em;line-height:.9;margin:0;text-transform:uppercase}
+  .sec-head h2 .hl{color:var(--accent)}
+  .sec-head .right{justify-self:end;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .sec-head .right .v{color:var(--fg)}
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .cert{background:var(--bg-2);border:1px solid var(--rule)}
+  .cert .pv{aspect-ratio:.78;background:#f4f1ea;position:relative;overflow:hidden;display:grid;place-items:center;padding:24px}
+  .cert .body{padding:24px 26px 26px;border-top:1px solid var(--rule)}
+  .cert .body .ref{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+  .cert .body h4{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.01em;margin:0 0 8px;line-height:1.1;text-transform:uppercase}
+  .cert .body .iss{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.04em;margin-bottom:18px}
+  .cert .body p{font-family:var(--f-sans);font-size:13px;line-height:1.55;color:var(--fg-dim);margin:0 0 18px}
+  .cert .body .meta{display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--rule);font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .cert .body .meta .v{color:var(--fg)}
+  .cert.featured{grid-column:span 2;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden}
+  .cert.featured .pv{aspect-ratio:auto;min-height:520px;padding:18px;border-right:1px solid var(--rule);background:linear-gradient(180deg,#f7f3ea 0%, #ece5d8 100%)}
+  .cert.featured .pv .iso-frame{position:absolute;inset:18px;border:1px solid rgba(0,0,0,.08);pointer-events:none}
+  .cert.featured .pv .iso-tag{position:absolute;left:18px;bottom:18px;background:#0a0a0a;color:var(--accent);padding:10px 14px;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .cert.featured .body{padding:0;border-top:none;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--bg)}
+  .cert.featured .body .main{padding:28px 28px 20px}
+  .cert.featured .quick{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .cert.featured .quick .q{background:var(--bg);padding:18px 20px}
+  .cert.featured .quick .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .cert.featured .quick .v{font-family:var(--f-display);font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--fg);line-height:1.1}
+  .cert.featured .notes{padding:22px 28px}
+  .cert.featured .notes .n{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--f-sans);font-size:13px;line-height:1.45;color:var(--fg-dim)}
+  .cert.featured .notes .n:last-child{border-bottom:none}
+  .cert.featured .notes .n strong{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;font-weight:600;white-space:nowrap}
+  .cert.featured .meta{padding:18px 28px 24px}
+  .cert.photo .pv{aspect-ratio:auto;min-height:420px;padding:18px;background:#fff}
+  .cert.photo .pv img{width:100%;height:100%;display:block;object-fit:contain}
+  .ptn-grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule)}
+  .ptn{padding:40px 24px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;place-items:center;text-align:center;background:var(--bg);min-height:160px}
+  .ptn:nth-child(6n){border-right:none}
+  .ptn.lr{border-bottom:none}
+  .ptn .nm{font-family:var(--f-display);font-weight:800;font-size:26px;letter-spacing:-.01em;color:var(--fg)}
+  .ptn .nm.acc{color:var(--accent)}
+  .ptn .sub{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:8px}
+  .ctable{border:1px solid var(--rule)}
+  .ctable .r{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1fr;border-bottom:1px solid var(--rule);align-items:center}
+  .ctable .r:last-child{border-bottom:none}
+  .ctable .r.h{background:var(--bg-2)}
+  .ctable .r.h > *{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;padding:16px 22px}
+  .ctable .r > *{padding:22px}
+  .ctable .r .nm{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--fg);letter-spacing:-.01em}
+  .ctable .r .sp{font-family:var(--f-sans);font-size:14px;color:var(--fg-dim)}
+  .ctable .r .v{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--fg)}
+  .ctable .r .ok{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;display:flex;gap:8px;align-items:center}
+  .ctable .r .ok::before{content:"\2713";font-size:8px}
+  @media (max-width: 1100px){
+    .tags,.ptn-grid{grid-template-columns:repeat(2,1fr)}
+    .cert-grid{grid-template-columns:1fr}
+    .cert.featured{grid-column:span 1;grid-template-columns:1fr}
+    .cert.featured .pv{min-height:420px;border-right:none;border-bottom:1px solid var(--rule)}
+    .ctable .r{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="Certificates" data-i18n-screen-label="certificates.screenLabel">
+  <div class="term">
+    <span data-i18n="common.termLocation">Huizhou | Guangdong | CN | 23°06'N 114°41'E</span>
+    <div class="right">
+      <span class="ok" data-i18n="common.termStatus">Factory online | Shift 2 / 3</span>
+      <span data-i18n="common.termInquiry">OEM / ODM inquiries open</span>
+      <span class="lang"></span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" data-route="index" href="index.html">
+      <div class="mk">D</div>
+      <div>
+        <div class="nm">DINGSHENG</div>
+        <div class="sb" data-i18n="common.headerBrandSub">Plastic & Silicone Co., Ltd. | Est. 2003</div>
+      </div>
+    </a>
+    <nav class="m">
+      <a data-route="index" href="index.html" data-i18n="common.nav.home">Home</a>
+      <a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a>
+      <a data-route="products" href="products.html" data-i18n="common.nav.products">Products</a>
+      <a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a>
+      <a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a>
+      <a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a>
+      <a data-route="contact" href="contact.html" data-i18n="common.nav.contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="phone">+86 150 1809 1819</span>
+      <a data-route="contact" href="contact.html" class="b" data-i18n="common.quote">Request Quote</a>
+    </div>
+  </header>
+
+  <section class="ph-h">
+    <div class="crumbs" data-i18n-html="certificates.heroCrumbs"></div>
+    <div class="grid">
+      <h1 data-i18n-html="certificates.heroTitle"></h1>
+      <div class="meta" data-i18n-html="certificates.heroMeta"></div>
+    </div>
+    <p class="lead" data-i18n="certificates.heroLead"></p>
+  </section>
+
+  <div class="tags" data-i18n-html="certificates.tags"></div>
+
+  <section class="wall">
+    <div class="sec-head">
+      <div class="num" data-i18n="certificates.wallNum"></div>
+      <h2 data-i18n-html="certificates.wallTitle"></h2>
+      <div class="right" data-i18n-html="certificates.wallRight"></div>
+    </div>
+    <div class="cert-grid" data-i18n-html="certificates.certGrid"></div>
+  </section>
+
+  <section class="partners">
+    <div class="sec-head">
+      <div class="num" data-i18n="certificates.partnersNum"></div>
+      <h2 data-i18n-html="certificates.partnersTitle"></h2>
+      <div class="right" data-i18n-html="certificates.partnersRight"></div>
+    </div>
+    <div class="ptn-grid" data-i18n-html="certificates.partnersGrid"></div>
+  </section>
+
+  <section class="table">
+    <div class="sec-head">
+      <div class="num" data-i18n="certificates.tableNum"></div>
+      <h2 data-i18n-html="certificates.tableTitle"></h2>
+      <div class="right" data-i18n-html="certificates.tableRight"></div>
+    </div>
+    <div class="ctable" data-i18n-html="certificates.complianceTable"></div>
+  </section>
+
+  <section class="cta-block" style="border-bottom:none">
+    <div>
+      <div class="ki" style="margin-bottom:24px" data-i18n="certificates.ctaKick"></div>
+      <h2 data-i18n-html="certificates.ctaTitle"></h2>
+      <p data-i18n="certificates.ctaBody"></p>
+      <div style="display:flex;gap:14px">
+        <a data-route="contact" href="contact.html" class="btn-p" data-i18n="certificates.ctaPrimary">Request Documents</a>
+        <a data-route="quality" href="quality.html" class="btn-s" data-i18n="certificates.ctaSecondary">QC Process</a>
+      </div>
+    </div>
+    <div class="cta-card">
+      <h3 data-i18n="certificates.ctaCardTitle">Compliance Desk</h3>
+      <div data-i18n-html="certificates.ctaCardRows"></div>
+      <a class="btn" data-route="contact" href="contact.html" data-i18n="certificates.ctaCardButton">Send Request</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ftop">
+      <div>
+        <a class="brand" data-route="index" href="index.html">
+          <div class="mk">D</div>
+          <div>
+            <div class="nm">DINGSHENG</div>
+            <div class="sb" data-i18n="common.footerBrandSub">Plastic & Silicone Co., Ltd.</div>
+          </div>
+        </a>
+        <p style="font-family:var(--f-sans);font-size:14px;color:var(--fg-dim);line-height:1.55;margin:24px 0 0;max-width:380px" data-i18n="common.footer.description"></p>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.company">Company</h4>
+        <ul>
+          <li><a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a></li>
+          <li><a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a></li>
+          <li><a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a></li>
+          <li><a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.catalog">Catalog</h4>
+        <ul>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogSilicone">Silicone</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogPlastic">Plastic</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCollapsible">Collapsible</a></li>
+          <li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCustom">Custom OEM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="common.footer.contact">Contact</h4>
+        <ul>
+          <li><a data-route="contact" href="contact.html">+86 150 1809 1819</a></li>
+          <li><a data-route="contact" href="contact.html">admin@hzhesheng.com.cn</a></li>
+          <li data-i18n="common.footer.city">Huizhou | Guangdong | CN</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span data-i18n="common.footer.copyright"></span>
+      <span data-i18n="common.footer.shipping"></span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

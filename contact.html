@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title data-i18n="contact.metaTitle">Dingsheng &middot; Contact</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/tokens.css" />
+<link rel="stylesheet" href="shared/site.css" />
+<script src="shared/site-config.js" defer></script>
+<script src="shared/locales.js" defer></script>
+<script src="shared/i18n.js" defer></script>
+<style>
+  .ph-h{padding:80px 32px 64px;border-bottom:1px solid var(--rule)}
+  .ph-h .crumbs{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:32px}
+  .ph-h .crumbs .cur{color:var(--accent)}
+  .ph-h .grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}
+  .ph-h h1{font-family:var(--f-display);font-weight:900;font-size:180px;letter-spacing:-.045em;line-height:.86;margin:0;text-transform:uppercase}
+  .ph-h h1 .hl{color:var(--accent)}
+  .ph-h .meta{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;line-height:2;text-align:right}
+  .ph-h .meta .v{color:var(--fg);font-weight:600}
+  .ph-h .meta .lab{color:var(--accent)}
+  .ph-h .lead{font-family:var(--f-sans);font-size:18px;line-height:1.55;color:var(--fg-dim);max-width:760px;margin:32px 0 0}
+  .channels{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);background:var(--bg-2)}
+  .ch{padding:36px 32px;border-right:1px solid var(--rule);position:relative}
+  .ch:last-child{border-right:none}
+  .ch .lab{font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+  .ch h3{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.01em;margin:0 0 6px;text-transform:uppercase}
+  .ch .v{font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--fg);margin:14px 0 6px}
+  .ch .s{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .main{display:grid;grid-template-columns:1.3fr 1fr;gap:0;border-bottom:1px solid var(--rule)}
+  .main .l{padding:96px 64px 96px 32px;border-right:1px solid var(--rule)}
+  .main .l .ki{margin-bottom:24px}
+  .main .l h2{font-family:var(--f-display);font-weight:900;font-size:72px;line-height:.9;letter-spacing:-.03em;margin:0 0 20px;text-transform:uppercase}
+  .main .l h2 .hl{color:var(--accent)}
+  .main .l p{font-family:var(--f-sans);font-size:16px;line-height:1.55;color:var(--fg-dim);max-width:520px;margin:0 0 32px}
+  .form{display:grid;gap:0;border:1px solid var(--rule);background:var(--bg-2)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .field{padding:16px 22px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+  .field:last-child{border-right:none}
+  .field .lab{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;display:block}
+  .field input,.field textarea{width:100%;background:transparent;border:none;outline:none;color:var(--fg);font-family:var(--f-sans);font-size:15px;padding:0}
+  .field textarea{min-height:120px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+  .field.full{border-right:none}
+  .field .subinput{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+  .field .hint{margin-top:10px;font-family:var(--f-sans);font-size:12px;line-height:1.5;color:var(--muted)}
+  .field .err{margin-top:10px;font-family:var(--f-sans);font-size:12px;line-height:1.45;color:#ff9b88;min-height:18px}
+  .field.has-error{box-shadow:inset 0 0 0 1px rgba(255,155,136,.45)}
+  .field.has-error input,.field.has-error textarea{color:#fff4f0}
+  .choice-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .choice{padding:10px 14px;border:1px solid var(--rule);background:var(--panel);color:#c2c8d0;font-family:var(--f-sans);font-size:13px;line-height:1.3;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+  .choice:hover,.choice:focus-visible{border-color:var(--accent);color:var(--fg);outline:none}
+  .choice.act{background:rgba(201,122,67,.14);border-color:var(--accent);color:var(--fg)}
+  .form-foot{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+  .form-foot .legal{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;max-width:420px;line-height:1.7}
+  .form-actions{display:grid;justify-items:end;gap:10px;min-width:280px}
+  .form-status{font-family:var(--f-sans);font-size:12px;line-height:1.45;color:var(--muted);text-align:right;min-height:18px}
+  .form-status.ok{color:#a7f3c6}
+  .form-status.err{color:#ffb3a5}
+  .form-foot button{background:var(--accent);color:#0a0a0a;border:none;padding:18px 28px;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .form-foot button[disabled]{opacity:.65;cursor:progress}
+  .main .r{padding:96px 32px;background:#000;position:relative}
+  .main .r .map{position:relative;height:380px;background:url("shared/img/factory/factory-floor.jpg") center/cover;border:1px solid var(--rule)}
+  .main .r .map::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,90,31,.18),rgba(0,0,0,.55))}
+  .main .r .map .coord{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--fg);text-transform:uppercase;z-index:2}
+  .main .r .map .coord .acc{color:var(--accent)}
+  .main .r .map .pin{position:absolute;top:54%;left:50%;width:16px;height:16px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 8px rgba(255,90,31,.18),0 0 0 24px rgba(255,90,31,.06);z-index:2}
+  .info-grid{margin-top:32px;display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .info-grid .row{background:var(--bg);padding:20px 22px;display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center}
+  .info-grid .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .info-grid .v{font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--fg)}
+  .info-grid .v.acc{color:var(--accent)}
+  .hours{padding:96px 32px;background:var(--bg-2);border-bottom:1px solid var(--rule)}
+  .sec-head{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:end;margin-bottom:48px}
+  .sec-head .num{font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.18em;text-transform:uppercase}
+  .sec-head h2{font-family:var(--f-display);font-weight:900;font-size:72px;letter-spacing:-.03em;line-height:.9;margin:0;text-transform:uppercase}
+  .sec-head h2 .hl{color:var(--accent)}
+  .hours-grid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--rule)}
+  .hours-grid .d{padding:24px 22px;border-right:1px solid var(--rule);background:var(--bg)}
+  .hours-grid .d:last-child{border-right:none}
+  .hours-grid .d .day{font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .hours-grid .d .v{font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--fg)}
+  .hours-grid .d.off .v{color:var(--muted)}
+  .hours-grid .d.act{background:var(--accent);color:#0a0a0a}
+  .hours-grid .d.act .day,.hours-grid .d.act .v{color:#0a0a0a}
+  .hours-note{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:18px}
+  .hours-note .acc{color:var(--accent)}
+  .faq{padding:96px 32px;border-bottom:1px solid var(--rule)}
+  .faq-list{border-top:1px solid var(--rule)}
+  .qa{display:grid;grid-template-columns:auto 1fr 1.4fr;gap:48px;padding:32px 0;border-bottom:1px solid var(--rule);align-items:start}
+  .qa .nm{font-family:var(--f-mono);font-size:11px;color:var(--accent);letter-spacing:.16em;text-transform:uppercase}
+  .qa h4{font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:-.01em;margin:0;line-height:1.15;text-transform:uppercase}
+  .qa p{font-family:var(--f-sans);font-size:15px;line-height:1.6;color:var(--fg-dim);margin:0}
+</style>
+</head>
+<body>
+<div class="wrap" data-screen-label="07 Contact" data-i18n-screen-label="contact.screenLabel">
+  <div class="term">
+    <span data-i18n="common.termLocation">Huizhou &middot; Guangdong &middot; CN &middot; 23&deg;06&prime;N 114&deg;41&prime;E</span>
+    <div class="right">
+      <span class="ok" data-i18n="common.termStatus">Factory online &middot; Shift 2 / 3</span>
+      <span data-i18n="common.termInquiry">OEM / ODM inquiries open</span>
+      <span class="lang"><span class="curr">EN</span><a href="contact.html?lang=zh" lang="zh-CN">中文</a></span>
+    </div>
+  </div>
+  <header class="nav">
+    <a class="brand" data-route="index" href="index.html"><div class="mk">D</div><div><div class="nm">DINGSHENG</div><div class="sb" data-i18n="common.headerBrandSub">Plastic &amp; Silicone Co., Ltd. &middot; Est. 2003</div></div></a>
+    <nav class="m">
+      <a data-route="index" href="index.html" data-i18n="common.nav.home">Home</a>
+      <a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a>
+      <a data-route="products" href="products.html" data-i18n="common.nav.products">Products</a>
+      <a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a>
+      <a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a>
+      <a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a>
+      <a data-route="contact" href="contact.html" class="act" data-i18n="common.nav.contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <span class="phone">+86 150 1809 1819</span>
+      <a href="#form" class="b" data-i18n="contact.actionStartInquiry">Start Inquiry</a>
+    </div>
+  </header>
+
+  <section class="ph-h">
+    <div class="crumbs"><a data-route="index" href="index.html"><span data-i18n="contact.crumbsHome">Home</span></a><span class="sep">/</span><span class="cur" data-i18n="contact.crumbsCurrent">Contact &amp; Inquiry</span></div>
+    <div class="grid">
+      <h1 data-i18n-html="contact.heroTitle">Talk to<br>the <span class="hl">factory.</span></h1>
+      <div class="meta" data-i18n-html="contact.heroMeta"></div>
+    </div>
+    <p class="lead" data-i18n="contact.heroLead">No middlemen, no sales reps, no traffic-router. The phone and inbox go straight to the sales desk on the factory floor, the same team that handles engineering review, sample tooling and per-lot QC reports.</p>
+  </section>
+
+  <div class="channels">
+    <div class="ch">
+      <div class="lab" data-i18n="contact.channelALabel">A &middot; Phone / WhatsApp</div>
+      <h3 data-i18n="contact.channelATitle">Call us</h3>
+      <div class="v">+86 150 1809 1819</div>
+      <div class="s" data-i18n="contact.channelASub1">Sales &middot; Mr. Chen &middot; CST 09:00-18:00</div>
+      <div class="v" style="margin-top:18px">+86 136 8077 1622</div>
+      <div class="s" data-i18n="contact.channelASub2">After-hours &middot; WhatsApp</div>
+    </div>
+    <div class="ch">
+      <div class="lab" data-i18n="contact.channelBLabel">B &middot; Email</div>
+      <h3 data-i18n="contact.channelBTitle">Write us</h3>
+      <div class="v">admin@hzhesheng.com.cn</div>
+      <div class="s" data-i18n="contact.channelBSub1">General &middot; Quotes &middot; NDA</div>
+      <div class="v" style="margin-top:18px">qc@hzhesheng.com.cn</div>
+      <div class="s" data-i18n="contact.channelBSub2">Certificates &middot; Compliance</div>
+    </div>
+    <div class="ch">
+      <div class="lab" data-i18n="contact.channelCLabel">C &middot; Telephone / Office</div>
+      <h3 data-i18n="contact.channelCTitle">Office line</h3>
+      <div class="v">+86 752 381 2369</div>
+      <div class="s" data-i18n="contact.channelCSub1">Front desk &middot; Mon-Sat</div>
+      <div class="v" style="margin-top:18px">Fax &middot; +86 752 381 2369</div>
+      <div class="s" data-i18n="contact.channelCSub2">Documents &middot; POs</div>
+    </div>
+    <div class="ch">
+      <div class="lab" data-i18n="contact.channelDLabel">D &middot; Address / Visit</div>
+      <h3 data-i18n="contact.channelDTitle">The factory</h3>
+      <div class="v">Yuandong Management Zone</div>
+      <div class="s" data-i18n="contact.channelDSub1">Xinxu Town &middot; Huiyang &middot; Huizhou</div>
+      <div class="v" style="margin-top:18px">516223 &middot; Guangdong &middot; CN</div>
+      <div class="s" data-i18n="contact.channelDSub2">~40 min Shenzhen &middot; ~90 min Hong Kong &middot; ~3 hr Guangzhou</div>
+    </div>
+  </div>
+
+  <section class="main">
+    <div class="l">
+      <div class="ki" data-i18n="contact.formKick">Start an inquiry</div>
+      <h2 data-i18n-html="contact.formTitle">Tell us<br>what you<br><span class="hl">need built.</span></h2>
+      <p data-i18n="contact.formLead">Drawing, sample or idea, we will come back with DFM notes, a quote and lead-time inside 48 hours. NDA before any drawing is reviewed.</p>
+      <form class="form" id="form" method="post" action="/api/inquiry" data-endpoint="/api/inquiry" novalidate>
+        <div class="row2">
+          <label class="field" for="company">
+            <span class="lab" data-i18n="contact.fieldA">A &middot; Company</span>
+            <input id="company" name="company" type="text" required autocomplete="organization" data-i18n-placeholder="contact.placeholderA" placeholder="Your company" />
+            <div class="err" data-error-for="company" aria-live="polite"></div>
+          </label>
+          <label class="field" for="country-region">
+            <span class="lab" data-i18n="contact.fieldB">B &middot; Country / region</span>
+            <input id="country-region" name="country_region" type="text" autocomplete="country-name" data-i18n-placeholder="contact.placeholderB" placeholder="US &middot; EU &middot; AU &middot; JP &middot; ..." />
+            <div class="err" data-error-for="country_region" aria-live="polite"></div>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field" for="contact-name">
+            <span class="lab" data-i18n="contact.fieldC">C &middot; Your name</span>
+            <input id="contact-name" name="contact_name" type="text" required autocomplete="name" data-i18n-placeholder="contact.placeholderC" placeholder="First &amp; last name" />
+            <div class="err" data-error-for="contact_name" aria-live="polite"></div>
+          </label>
+          <label class="field" for="role">
+            <span class="lab" data-i18n="contact.fieldD">D &middot; Role</span>
+            <input id="role" name="role" type="text" autocomplete="organization-title" data-i18n-placeholder="contact.placeholderD" placeholder="Sourcing &middot; Product &middot; ..." />
+            <div class="err" data-error-for="role" aria-live="polite"></div>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field" for="email">
+            <span class="lab" data-i18n="contact.fieldE">E &middot; Email</span>
+            <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" data-i18n-placeholder="contact.placeholderE" placeholder="you@brand.com" />
+            <div class="err" data-error-for="email" aria-live="polite"></div>
+          </label>
+          <label class="field" for="phone-whatsapp">
+            <span class="lab" data-i18n="contact.fieldF">F &middot; Phone / WhatsApp</span>
+            <input id="phone-whatsapp" name="phone_whatsapp" type="text" autocomplete="tel" data-i18n-placeholder="contact.placeholderF" placeholder="+1 415 ..." />
+            <div class="err" data-error-for="phone_whatsapp" aria-live="polite"></div>
+          </label>
+        </div>
+        <div class="row2">
+          <label class="field" for="material">
+            <span class="lab" data-i18n="contact.fieldG">G &middot; Material</span>
+            <input id="material" name="material" type="text" autocomplete="off" data-i18n-placeholder="contact.placeholderG" placeholder="Silicone &middot; Plastic &middot; Both" />
+            <div class="err" data-error-for="material" aria-live="polite"></div>
+          </label>
+          <label class="field" for="annual-volume">
+            <span class="lab" data-i18n="contact.fieldH">H &middot; Annual volume</span>
+            <input id="annual-volume" name="annual_volume" type="text" autocomplete="off" data-i18n-placeholder="contact.placeholderH" placeholder="50k &middot; 200k &middot; 1M units / year" />
+            <div class="err" data-error-for="annual_volume" aria-live="polite"></div>
+          </label>
+        </div>
+        <div class="field full">
+          <span class="lab" data-form-copy="productLabel">J &middot; Product / reference</span>
+          <input id="selected-product" name="product_reference" type="hidden" />
+          <div class="choice-grid" id="product-choice-grid" role="group" aria-label="Select a product reference"></div>
+          <div class="hint" data-form-copy="productHint">Choose a reference product or select custom development. Add extra details below if needed.</div>
+          <div class="subinput">
+            <span class="lab" data-form-copy="productNoteLabel">K &middot; Product note</span>
+            <input id="product-note" name="product_note" type="text" autocomplete="off" data-form-copy-placeholder="productNotePlaceholder" placeholder="Model no., target size, packaging, reference link, etc." />
+          </div>
+          <div class="err" data-error-for="product_reference" aria-live="polite"></div>
+        </div>
+        <label class="field full" for="project-description">
+          <span class="lab" data-i18n="contact.fieldI">I &middot; Project / description</span>
+          <textarea id="project-description" name="project_description" required data-i18n-placeholder="contact.placeholderI" placeholder="What are you building? Product reference, target retail price, decoration, packaging notes and more. Attach drawings by email to admin@hzhesheng.com.cn."></textarea>
+          <div class="err" data-error-for="project_description" aria-live="polite"></div>
+        </label>
+        <div class="form-foot">
+          <div class="legal" data-i18n="contact.legal">By submitting you agree to our NDA-first review policy. We do not share drawings with third parties.</div>
+          <div class="form-actions">
+            <div class="form-status" id="form-status" aria-live="polite"></div>
+            <button id="form-submit" type="submit" data-i18n="contact.formButton">Send Inquiry &rarr;</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="r">
+      <div class="map">
+        <div class="coord"><span data-i18n="contact.mapCoord">23&deg;06&prime;N &middot; 114&deg;41&prime;E</span><span class="acc" data-i18n="contact.mapHq">DS &middot; HQ</span></div>
+        <div class="pin"></div>
+      </div>
+      <div class="info-grid">
+        <div class="row"><span class="k" data-i18n="contact.info1k">Address &middot; line 1</span><span class="v" data-i18n="contact.info1v">Yuandong Management Zone</span></div>
+        <div class="row"><span class="k" data-i18n="contact.info2k">Address &middot; line 2</span><span class="v" data-i18n="contact.info2v">Xinxu Town &middot; Huiyang District</span></div>
+        <div class="row"><span class="k" data-i18n="contact.info3k">City &middot; ZIP</span><span class="v" data-i18n="contact.info3v">Huizhou &middot; 516223</span></div>
+        <div class="row"><span class="k" data-i18n="contact.info4k">Province</span><span class="v" data-i18n="contact.info4v">Guangdong</span></div>
+        <div class="row"><span class="k" data-i18n="contact.info5k">Country</span><span class="v" data-i18n="contact.info5v">China</span></div>
+        <div class="row"><span class="k" data-i18n="contact.info6k">Coordinates</span><span class="v acc" data-i18n="contact.info6v">23.1061&deg;N &middot; 114.6818&deg;E</span></div>
+        <div class="row"><span class="k" data-i18n="contact.info7k">Nearest airport</span><span class="v" data-i18n="contact.info7v">SZX &middot; ~40 min &middot; HKG &middot; ~90 min &middot; CAN &middot; ~3 hr</span></div>
+        <div class="row"><span class="k" data-i18n="contact.info8k">Nearest port</span><span class="v" data-i18n="contact.info8v">Yantian &middot; Shekou &middot; FOB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours">
+    <div class="sec-head">
+      <div class="num" data-i18n="contact.hoursNum">02 / Hours</div>
+      <h2 data-i18n-html="contact.hoursTitle">When the floor<br>is <span class="hl">on shift.</span></h2>
+      <div class="right" style="justify-self:end;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)" data-i18n-html="contact.hoursRight">Local time &middot; <span style="color:var(--fg)">UTC+8</span></div>
+    </div>
+    <div class="hours-grid">
+      <div class="d"><div class="day" data-i18n="contact.dayMon">Mon</div><div class="v" data-i18n="contact.hoursWeekday">09-18</div></div>
+      <div class="d act"><div class="day" data-i18n="contact.dayTue">Tue &middot; Today</div><div class="v" data-i18n="contact.hoursWeekday">09-18</div></div>
+      <div class="d"><div class="day" data-i18n="contact.dayWed">Wed</div><div class="v" data-i18n="contact.hoursWeekday">09-18</div></div>
+      <div class="d"><div class="day" data-i18n="contact.dayThu">Thu</div><div class="v" data-i18n="contact.hoursWeekday">09-18</div></div>
+      <div class="d"><div class="day" data-i18n="contact.dayFri">Fri</div><div class="v" data-i18n="contact.hoursWeekday">09-18</div></div>
+      <div class="d"><div class="day" data-i18n="contact.daySat">Sat</div><div class="v" data-i18n="contact.hoursSat">09-13</div></div>
+      <div class="d off"><div class="day" data-i18n="contact.daySun">Sun</div><div class="v" data-i18n="contact.hoursClosed">Closed</div></div>
+    </div>
+    <div class="hours-note">
+      <span data-i18n-html="contact.hoursNote1">Production shift 2 &middot; 14:00-22:00 &middot; <span class="acc">Currently on the floor</span></span>
+      <span data-i18n="contact.hoursNote2">Email replies inside 1 hour during CST business hours</span>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="sec-head">
+      <div class="num" data-i18n="contact.faqNum">03 / Before you write</div>
+      <h2 data-i18n-html="contact.faqTitle">Things buyers<br>ask <span class="hl">first.</span></h2>
+      <div class="right" style="justify-self:end;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)" data-i18n="contact.faqCount">04 questions</div>
+    </div>
+    <div class="faq-list">
+      <div class="qa">
+        <div class="nm">FAQ 01</div>
+        <h4 data-i18n="contact.faq1q">Do you sign NDA before drawing review?</h4>
+        <p data-i18n="contact.faq1a">Yes. Mutual NDA is signed before any 2D / 3D file is opened. We send our template, or run yours. No drawing is shared with material vendors or sub-tooling until you approve.</p>
+      </div>
+      <div class="qa">
+        <div class="nm">FAQ 02</div>
+        <h4 data-i18n="contact.faq2q">What is the typical sample lead time?</h4>
+        <p data-i18n="contact.faq2a">Seven to fourteen days for silicone compression and plastic injection on aluminum sample tooling. Three trial shots, two iterations. Approved sample is shipped by DHL or FedEx on your account.</p>
+      </div>
+      <div class="qa">
+        <div class="nm">FAQ 03</div>
+        <h4 data-i18n="contact.faq3q">What is the minimum order quantity?</h4>
+        <p data-i18n="contact.faq3a">MOQ varies by part complexity. Usually 2,000 units for simple silicone parts and 5,000 for plastic injection parts. Trial runs of 500 units are accepted at a one-off setup fee.</p>
+      </div>
+      <div class="qa" style="border-bottom:none">
+        <div class="nm">FAQ 04</div>
+        <h4 data-i18n="contact.faq4q">How do you ship and on what terms?</h4>
+        <p data-i18n="contact.faq4a">FOB Shenzhen (Yantian / Shekou) or Guangzhou by default. EXW Huizhou, DDP and door-to-door are also supported. Payment terms include 30 / 70 T/T, L/C at sight and Alibaba Trade Assurance.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ftop">
+      <div><a class="brand" data-route="index" href="index.html"><div class="mk">D</div><div><div class="nm">DINGSHENG</div><div class="sb" data-i18n="common.footerBrandSub">Plastic &amp; Silicone Co., Ltd.</div></div></a><p style="font-family:var(--f-sans);font-size:14px;color:var(--fg-dim);line-height:1.55;margin:24px 0 0;max-width:380px" data-i18n="common.footer.description">A 6,500 m&#178; OEM/ODM manufacturer in Huizhou, Guangdong. Silicone and plastic kitchenware and collapsible products since 2003.</p></div>
+      <div><h4 data-i18n="common.footer.company">Company</h4><ul><li><a data-route="about" href="about.html" data-i18n="common.nav.about">Capabilities</a></li><li><a data-route="factory" href="factory.html" data-i18n="common.nav.factory">Factory</a></li><li><a data-route="quality" href="quality.html" data-i18n="common.nav.quality">Quality</a></li><li><a data-route="certificates" href="certificates.html" data-i18n="common.nav.certificates">Certificates</a></li></ul></div>
+      <div><h4 data-i18n="common.footer.catalog">Catalog</h4><ul><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogSilicone">Silicone</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogPlastic">Plastic</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCollapsible">Collapsible</a></li><li><a data-route="products" href="products.html" data-i18n="common.footer.catalogCustom">Custom OEM</a></li></ul></div>
+      <div><h4 data-i18n="common.footer.contact">Contact</h4><ul><li><a data-route="contact" href="contact.html">+86 150 1809 1819</a></li><li><a data-route="contact" href="contact.html">admin@hzhesheng.com.cn</a></li><li data-i18n="common.footer.city">Huizhou &middot; Guangdong &middot; CN</li></ul></div>
+    </div>
+    <div class="fbot"><span data-i18n="common.footer.copyright">&copy; 2026 Dingsheng Plastic &amp; Silicone Co., Ltd.</span><span data-i18n="common.footer.shipping">Made in Huizhou &middot; Shipped worldwide</span></div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const formCopy = {
+    en: {
+      productLabel: "J · Product / reference",
+      productHint: "Choose a reference product or select custom development. Add extra details below if needed.",
+      productNoteLabel: "K · Product note",
+      productNotePlaceholder: "Model no., target size, packaging, reference link, etc.",
+      productChoiceAria: "Select a product reference",
+      submitBusy: "Sending...",
+      statusSending: "Sending inquiry to the Cloudflare endpoint...",
+      statusSuccess: "Inquiry submitted successfully.",
+      statusMissingApi: "The form works, but the inquiry endpoint is not connected yet. Please email admin@hzhesheng.com.cn for now.",
+      statusServer: "The inquiry endpoint returned an error. Please try again or email admin@hzhesheng.com.cn.",
+      statusNetwork: "Unable to reach the inquiry endpoint. Please email admin@hzhesheng.com.cn for now.",
+      errors: {
+        company: "Company is required.",
+        contact_name: "Your name is required.",
+        email: "Enter a valid email address.",
+        project_description: "Project details are required."
+      },
+      products: [
+        { value: "DS-SI-001", label: "DS-SI-001 · Collapsible Cup · 250 ml" },
+        { value: "DS-SI-204", label: "DS-SI-204 · Collapsible Travel Bowl" },
+        { value: "DS-PL-001", label: "DS-PL-001 · Plastic Cutlery Set" },
+        { value: "DS-SI-015", label: "DS-SI-015 · Utensil Set · 6-piece" },
+        { value: "CUSTOM", label: "Custom development" }
+      ]
+    },
+    zh: {
+      productLabel: "J · 产品 / 参考款",
+      productHint: "先点选一个参考产品；如果是定制开发，可直接选择“定制开发”并在下方补充说明。",
+      productNoteLabel: "K · 产品补充说明",
+      productNotePlaceholder: "可填写型号、目标尺寸、包装要求、参考链接等",
+      productChoiceAria: "选择产品参考款",
+      submitBusy: "发送中...",
+      statusSending: "正在发送询盘到 Cloudflare 接口...",
+      statusSuccess: "询盘已成功提交。",
+      statusMissingApi: "表单交互已经正常，但询盘接口还没接上。当前请先发邮件到 admin@hzhesheng.com.cn。",
+      statusServer: "询盘接口返回错误，请稍后重试，或先发邮件到 admin@hzhesheng.com.cn。",
+      statusNetwork: "当前无法连接询盘接口，请先发邮件到 admin@hzhesheng.com.cn。",
+      errors: {
+        company: "请填写公司名称。",
+        contact_name: "请填写联系人姓名。",
+        email: "请填写有效的邮箱地址。",
+        project_description: "请填写项目需求说明。"
+      },
+      products: [
+        { value: "DS-SI-001", label: "DS-SI-001 · 折叠杯 · 250 ml" },
+        { value: "DS-SI-204", label: "DS-SI-204 · 折叠旅行碗" },
+        { value: "DS-PL-001", label: "DS-PL-001 · 塑料餐具套装" },
+        { value: "DS-SI-015", label: "DS-SI-015 · 厨具套装 · 6件" },
+        { value: "CUSTOM", label: "定制开发" }
+      ]
+    }
+  };
+
+  const requiredFields = ["company", "contact_name", "email", "project_description"];
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let form;
+  let submitButton;
+  let statusNode;
+  let grid;
+  let hiddenProduct;
+  let productNote;
+  let initialNote = "";
+
+  function getLang() {
+    return window.DS_I18N?.getCurrentLang?.() === "zh" ? "zh" : "en";
+  }
+
+  function getCopy() {
+    return formCopy[getLang()] || formCopy.en;
+  }
+
+  function getKnownProductValues() {
+    return formCopy.en.products.map((item) => item.value);
+  }
+
+  function setStatus(message, tone) {
+    if (!statusNode) {
+      return;
+    }
+
+    statusNode.textContent = message || "";
+    statusNode.classList.remove("ok", "err");
+
+    if (tone === "ok" || tone === "err") {
+      statusNode.classList.add(tone);
+    }
+  }
+
+  function getFieldWrap(fieldName) {
+    const field = form?.elements?.[fieldName];
+    return field ? field.closest(".field") : null;
+  }
+
+  function clearError(fieldName) {
+    const wrap = getFieldWrap(fieldName);
+    const target = form?.querySelector(`[data-error-for="${fieldName}"]`);
+    if (wrap) {
+      wrap.classList.remove("has-error");
+    }
+    if (target) {
+      target.textContent = "";
+    }
+  }
+
+  function showError(fieldName, message) {
+    const wrap = getFieldWrap(fieldName);
+    const target = form?.querySelector(`[data-error-for="${fieldName}"]`);
+    if (wrap) {
+      wrap.classList.add("has-error");
+    }
+    if (target) {
+      target.textContent = message;
+    }
+  }
+
+  function clearErrors() {
+    requiredFields.concat(["product_reference"]).forEach(clearError);
+  }
+
+  function syncChoices() {
+    if (!grid || !hiddenProduct) {
+      return;
+    }
+
+    const selected = hiddenProduct.value;
+    grid.querySelectorAll(".choice").forEach((button) => {
+      const active = button.dataset.value === selected;
+      button.classList.toggle("act", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function setSelectedProduct(value, focusNote) {
+    if (!hiddenProduct) {
+      return;
+    }
+
+    hiddenProduct.value = value || "";
+    clearError("product_reference");
+    syncChoices();
+
+    if (focusNote && value === "CUSTOM" && productNote) {
+      productNote.focus();
+    }
+  }
+
+  function renderChoiceButtons() {
+    if (!grid) {
+      return;
+    }
+
+    const copy = getCopy();
+    grid.innerHTML = "";
+    grid.setAttribute("aria-label", copy.productChoiceAria);
+
+    copy.products.forEach((item) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.dataset.value = item.value;
+      button.textContent = item.label;
+      button.addEventListener("click", () => setSelectedProduct(item.value, true));
+      grid.appendChild(button);
+    });
+
+    syncChoices();
+  }
+
+  function renderFormCopy() {
+    const copy = getCopy();
+
+    document.querySelectorAll("[data-form-copy]").forEach((node) => {
+      const key = node.dataset.formCopy;
+      if (key && copy[key]) {
+        node.textContent = copy[key];
+      }
+    });
+
+    document.querySelectorAll("[data-form-copy-placeholder]").forEach((node) => {
+      const key = node.dataset.formCopyPlaceholder;
+      if (key && copy[key]) {
+        node.setAttribute("placeholder", copy[key]);
+      }
+    });
+
+    if (submitButton) {
+      submitButton.dataset.defaultLabel = submitButton.textContent;
+      if (!submitButton.disabled) {
+        submitButton.textContent = submitButton.dataset.defaultLabel;
+      }
+    }
+
+    renderChoiceButtons();
+  }
+
+  function applyPrefill() {
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get("product") || params.get("product_ref") || params.get("ref") || "").trim().toUpperCase();
+    const name = (params.get("product_name") || "").trim();
+    const known = new Set(getKnownProductValues());
+
+    if (ref && known.has(ref)) {
+      setSelectedProduct(ref, false);
+    } else if (ref || name) {
+      setSelectedProduct("CUSTOM", false);
+    } else {
+      setSelectedProduct(hiddenProduct.value, false);
+    }
+
+    if (productNote && !productNote.value) {
+      initialNote = [ref, name].filter(Boolean).join(" · ");
+      if (initialNote) {
+        productNote.value = initialNote;
+      }
+    }
+  }
+
+  function validateForm() {
+    const copy = getCopy();
+    let valid = true;
+
+    clearErrors();
+    setStatus("", "");
+
+    requiredFields.forEach((fieldName) => {
+      const field = form.elements[fieldName];
+      const value = typeof field?.value === "string" ? field.value.trim() : "";
+
+      if (!value) {
+        showError(fieldName, copy.errors[fieldName]);
+        valid = false;
+      }
+    });
+
+    const emailValue = form.elements.email.value.trim();
+    if (emailValue && !emailPattern.test(emailValue)) {
+      showError("email", copy.errors.email);
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  function setSubmitting(submitting) {
+    if (!submitButton) {
+      return;
+    }
+
+    submitButton.disabled = submitting;
+
+    if (submitting) {
+      submitButton.textContent = getCopy().submitBusy;
+    } else {
+      submitButton.textContent = submitButton.dataset.defaultLabel || submitButton.textContent;
+    }
+  }
+
+  function buildPayload() {
+    const selectedLabel = getCopy().products.find((item) => item.value === hiddenProduct.value)?.label || "";
+
+    return {
+      company: form.elements.company.value.trim(),
+      country_region: form.elements.country_region.value.trim(),
+      contact_name: form.elements.contact_name.value.trim(),
+      role: form.elements.role.value.trim(),
+      email: form.elements.email.value.trim(),
+      phone_whatsapp: form.elements.phone_whatsapp.value.trim(),
+      material: form.elements.material.value.trim(),
+      annual_volume: form.elements.annual_volume.value.trim(),
+      product_reference: hiddenProduct.value.trim(),
+      product_label: selectedLabel,
+      product_note: form.elements.product_note.value.trim(),
+      project_description: form.elements.project_description.value.trim(),
+      language: getLang(),
+      source_page: `${window.location.pathname}${window.location.search}`,
+      submitted_at: new Date().toISOString()
+    };
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus(getCopy().statusSending, "");
+
+    const endpoint =
+      window.DS_SITE_CONFIG?.inquiryEndpoint ||
+      form.dataset.endpoint ||
+      form.getAttribute("action") ||
+      "/api/inquiry";
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(buildPayload())
+      });
+
+      if (response.ok) {
+        form.reset();
+        setSelectedProduct("", false);
+        if (productNote && initialNote) {
+          productNote.value = initialNote;
+        }
+        setStatus(getCopy().statusSuccess, "ok");
+      } else if ([404, 405, 500, 501].includes(response.status)) {
+        setStatus(getCopy().statusMissingApi, "err");
+      } else {
+        setStatus(getCopy().statusServer, "err");
+      }
+    } catch {
+      setStatus(getCopy().statusNetwork, "err");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function init() {
+    form = document.getElementById("form");
+    if (!form) {
+      return;
+    }
+
+    submitButton = document.getElementById("form-submit");
+    statusNode = document.getElementById("form-status");
+    grid = document.getElementById("product-choice-grid");
+    hiddenProduct = document.getElementById("selected-product");
+    productNote = document.getElementById("product-note");
+
+    renderFormCopy();
+    applyPrefill();
+
+    form.addEventListener("submit", handleSubmit);
+    form.addEventListener("input", (event) => {
+      const target = event.target;
+      if (target?.name) {
+        clearError(target.name);
+      }
+    });
+
+    document.addEventListener("ds:language-applied", () => {
+      renderFormCopy();
+      setStatus("", "");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
